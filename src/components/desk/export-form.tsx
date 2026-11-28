@@ -147,11 +147,11 @@ export function ExportForm({ rows }: { rows: ExportRow[] }) {
           )}
         </div>
         {ready.length === 0 ? (
-          <p className="mt-3 rounded-2xl border border-line p-6 text-center text-muted">
+          <p className="mt-3 rounded-2xl border border-line bg-bg shadow-xs p-6 text-center text-muted">
             No confirmed orders are waiting. Confirm orders in the Orders tab first.
           </p>
         ) : (
-          <ul className="mt-3 divide-y divide-line rounded-2xl border border-line">{ready.map(row)}</ul>
+          <ul className="mt-3 divide-y divide-line rounded-2xl border border-line bg-bg shadow-xs">{ready.map(row)}</ul>
         )}
       </section>
 
@@ -159,7 +159,7 @@ export function ExportForm({ rows }: { rows: ExportRow[] }) {
         <section className="mt-8 xl:mt-0">
           <h2 className="text-lg font-semibold">Recently exported</h2>
           <p className="text-sm text-muted">Tick any to download them again. Nothing changes in the system.</p>
-          <ul className="mt-3 divide-y divide-line rounded-2xl border border-line">{done.map(row)}</ul>
+          <ul className="mt-3 divide-y divide-line rounded-2xl border border-line bg-bg shadow-xs">{done.map(row)}</ul>
         </section>
       )}
       </div>
@@ -190,7 +190,7 @@ export function ExportForm({ rows }: { rows: ExportRow[] }) {
               type="button"
               disabled={busy !== null || chosen.length === 0}
               onClick={() => download("xlsx")}
-              className="flex min-h-14 items-center justify-center gap-2 rounded-xl bg-accent px-6 text-base font-medium text-white hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex min-h-14 items-center justify-center gap-2 rounded-lg bg-accent px-6 text-base font-semibold text-white shadow-xs transition-colors hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-50"
             >
               <FileSpreadsheet size={18} aria-hidden />
               {busy === "xlsx" ? "Preparing Excel file…" : "Download Excel"}

@@ -45,9 +45,9 @@ export function AddSalesman() {
     setBusy(false);
   }
 
-  const input = "min-h-12 w-full rounded-xl border border-line bg-bg px-4 text-base focus:border-accent";
+  const input = "min-h-12 w-full rounded-lg border border-line-strong bg-bg px-4 text-base focus:border-accent";
   return (
-    <form onSubmit={submit} className="rounded-2xl border border-line p-5" aria-labelledby="add-salesman">
+    <form onSubmit={submit} className="rounded-2xl border border-line bg-bg shadow-xs p-5" aria-labelledby="add-salesman">
       <h2 id="add-salesman" className="flex items-center gap-2 text-lg font-semibold">
         <UserPlus size={18} aria-hidden /> Add a salesman
       </h2>
@@ -82,7 +82,7 @@ export function AddSalesman() {
         <button
           type="submit"
           disabled={busy}
-          className="min-h-12 rounded-xl bg-accent px-6 text-base font-medium text-white hover:bg-accent-strong disabled:bg-accent/50"
+          className="min-h-12 rounded-lg bg-accent px-6 text-base font-semibold text-white shadow-xs transition-colors hover:bg-accent-strong disabled:bg-accent/50"
         >
           {busy ? "Adding…" : "Add salesman"}
         </button>

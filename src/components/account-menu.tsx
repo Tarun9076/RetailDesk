@@ -19,7 +19,7 @@ export function AccountMenu({
   const router = useRouter();
 
   return (
-    <div className="flex items-center gap-1">
+    <div className="flex items-center gap-0.5">
       {/* On the narrowest phones there is no room for it; the install steps are still on the login screen. */}
       <div className="hidden min-[400px]:block">
         <DownloadAppButton t={t.install} />
@@ -31,7 +31,7 @@ export function AccountMenu({
           router.replace(signOutTo);
           router.refresh();
         }}
-        className="flex min-h-11 items-center gap-1.5 rounded-full border border-line px-3 text-sm font-medium text-ink hover:bg-surface"
+        className="flex min-h-10 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-semibold text-ink-2 transition-colors hover:bg-surface"
       >
         <LogOut size={16} aria-hidden className="text-muted" />
         {t.common.signOut}

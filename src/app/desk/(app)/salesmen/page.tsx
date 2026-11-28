@@ -49,7 +49,7 @@ export default async function SalesmenPage(props: PageProps<"/desk/salesmen">) {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h1 className="text-2xl font-semibold tracking-tight">Salesmen</h1>
-        <Link href="/desk/shops/new" className="flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-medium hover:bg-surface">
+        <Link href="/desk/shops/new" className="flex min-h-11 items-center rounded-lg border border-line-strong bg-bg px-4 text-sm font-semibold transition-colors hover:bg-surface">
           Add a shop
         </Link>
       </div>
@@ -62,7 +62,7 @@ export default async function SalesmenPage(props: PageProps<"/desk/salesmen">) {
         <AddSalesman />
       </div>
 
-      <section aria-labelledby="roster" className="mt-6 rounded-2xl border border-line">
+      <section aria-labelledby="roster" className="mt-6 rounded-2xl border border-line bg-bg shadow-xs">
         <h2 id="roster" className="sr-only">
           Roster
         </h2>
@@ -111,7 +111,7 @@ export default async function SalesmenPage(props: PageProps<"/desk/salesmen">) {
       {shops.length === 0 ? (
         <p className="py-12 text-center text-muted">Every shop has a salesman.</p>
       ) : (
-        <ul className="mt-4 divide-y divide-line rounded-2xl border border-line">
+        <ul className="mt-4 divide-y divide-line rounded-2xl border border-line bg-bg shadow-xs">
           {shops.map((s) => (
             <li key={s.id} className="flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
@@ -122,7 +122,7 @@ export default async function SalesmenPage(props: PageProps<"/desk/salesmen">) {
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <AssignSalesman shopId={s.id} shopName={s.shopName} current={s.salesmanId} salesmen={options} />
-                <Link href={`/desk/shops/${s.id}`} className="flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-medium hover:bg-surface">
+                <Link href={`/desk/shops/${s.id}`} className="flex min-h-11 items-center rounded-lg border border-line-strong bg-bg px-3 text-sm font-semibold transition-colors hover:bg-surface">
                   Edit shop
                 </Link>
               </div>

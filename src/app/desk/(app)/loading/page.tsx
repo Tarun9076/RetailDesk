@@ -83,14 +83,14 @@ export default async function LoadingListPage(props: PageProps<"/desk/loading">)
       </div>
 
       {orders.length === 0 ? (
-        <p className="mt-10 rounded-2xl border border-line p-8 text-center text-muted">
+        <p className="mt-10 rounded-2xl border border-line bg-bg shadow-xs p-8 text-center text-muted">
           {exported ? "Nothing was exported in the last 3 days." : "No confirmed orders to load yet."}
         </p>
       ) : (
         <>
           <section className="mt-6">
             <h2 className="text-lg font-semibold">Pick from the godown</h2>
-            <div className="mt-3 overflow-x-auto rounded-2xl border border-line">
+            <div className="mt-3 overflow-x-auto rounded-2xl border border-line bg-bg shadow-xs">
               <table className="w-full min-w-[32rem] text-left text-sm">
                 <thead className="bg-surface text-muted">
                   <tr>
@@ -123,7 +123,7 @@ export default async function LoadingListPage(props: PageProps<"/desk/loading">)
             <h2 className="text-lg font-semibold">Drops by shop</h2>
             <ul className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
               {stops.map((s, i) => (
-                <li key={s.numbers[0]} className="break-inside-avoid rounded-2xl border border-line p-4">
+                <li key={s.numbers[0]} className="break-inside-avoid rounded-2xl border border-line bg-bg shadow-xs p-4">
                   <p className="font-semibold">
                     {i + 1}. {s.shop}
                   </p>

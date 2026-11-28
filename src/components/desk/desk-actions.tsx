@@ -1,8 +1,9 @@
 "use client";
 
+import { TriangleAlert } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ErrorNote } from "@/components/ui";
+import { Button, ErrorNote, inputStyles, labelStyles } from "@/components/ui";
 
 type Action = "CONFIRM" | "RELEASE" | "CANCEL";
 
@@ -49,49 +50,40 @@ export function DeskActions({
 
   if (status === "EXPORTED" || status === "CANCELLED") return null;
 
-  const primary =
-    "min-h-12 rounded-xl px-5 text-base font-medium text-white disabled:cursor-not-allowed disabled:opacity-50";
-  const secondary =
-    "min-h-12 rounded-xl border border-line px-5 text-base font-medium text-ink hover:bg-surface disabled:opacity-50";
-
   return (
-    <section aria-label="Decide" className="rounded-2xl border border-line p-4">
+    <section
+      aria-label="Decide"
+      className={`rounded-2xl border p-4 shadow-xs sm:p-5 ${status === "ON_HOLD" ? "border-amber-300 bg-amber-50" : "border-line bg-bg"}`}
+    >
       {status === "ON_HOLD" && (
-        <p className="mb-3 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          This order is{overByLabel ? ` ${overByLabel}` : ""} over the shop&apos;s credit limit. Releasing it means
-          you accept that risk. Your name is recorded.
+        <p className="mb-3.5 flex items-start gap-2.5 text-sm font-medium text-amber-900">
+          <TriangleAlert size={18} aria-hidden className="mt-0.5 shrink-0" />
+          <span>
+            This order is{overByLabel ? ` ${overByLabel}` : ""} over the shop&apos;s credit limit. Releasing it means you accept that risk. Your
+            name is recorded.
+          </span>
         </p>
       )}
 
       {!cancelling ? (
         <div className="flex flex-col gap-2 sm:flex-row">
           {status === "PLACED" && (
-            <button
-              type="button"
-              disabled={busy !== null}
-              onClick={() => run("CONFIRM")}
-              className={`${primary} bg-accent hover:bg-accent-strong`}
-            >
+            <Button type="button" size="md" inline disabled={busy !== null} onClick={() => run("CONFIRM")}>
               {busy === "CONFIRM" ? "Confirming…" : "Confirm order"}
-            </button>
+            </Button>
           )}
           {status === "ON_HOLD" && (
-            <button
-              type="button"
-              disabled={busy !== null}
-              onClick={() => run("RELEASE")}
-              className={`${primary} bg-amber-700 hover:bg-amber-800`}
-            >
+            <Button type="button" size="md" inline variant="warning" disabled={busy !== null} onClick={() => run("RELEASE")}>
               {busy === "RELEASE" ? "Releasing…" : "Release hold and confirm"}
-            </button>
+            </Button>
           )}
-          <button type="button" disabled={busy !== null} onClick={() => setCancelling(true)} className={secondary}>
+          <Button type="button" size="md" inline variant="secondary" disabled={busy !== null} onClick={() => setCancelling(true)}>
             Cancel order
-          </button>
+          </Button>
         </div>
       ) : (
         <div className="space-y-3">
-          <label htmlFor="reason" className="block text-sm font-medium text-muted">
+          <label htmlFor="reason" className={labelStyles}>
             Reason for cancelling (kept in the order history)
           </label>
           <textarea
@@ -99,20 +91,15 @@ export function DeskActions({
             value={reason}
             onChange={(e) => setReason(e.target.value.slice(0, 300))}
             rows={2}
-            className="w-full rounded-xl border border-line bg-bg px-4 py-3 text-base focus:border-accent"
+            className={`${inputStyles} py-3`}
           />
           <div className="flex flex-col gap-2 sm:flex-row">
-            <button
-              type="button"
-              disabled={busy !== null || reason.trim().length < 3}
-              onClick={() => run("CANCEL", reason)}
-              className={`${primary} bg-danger hover:opacity-90`}
-            >
+            <Button type="button" size="md" inline variant="danger" disabled={busy !== null || reason.trim().length < 3} onClick={() => run("CANCEL", reason)}>
               {busy === "CANCEL" ? "Cancelling…" : "Confirm cancellation"}
-            </button>
-            <button type="button" disabled={busy !== null} onClick={() => setCancelling(false)} className={secondary}>
+            </Button>
+            <Button type="button" size="md" inline variant="secondary" disabled={busy !== null} onClick={() => setCancelling(false)}>
               Keep order
-            </button>
+            </Button>
           </div>
           <p className="text-xs text-muted">The reserved stock goes back on the shelf.</p>
         </div>

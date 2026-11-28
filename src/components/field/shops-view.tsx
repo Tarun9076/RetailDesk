@@ -64,7 +64,7 @@ export function ShopsView() {
   const count = snapshot.shops.length;
   return (
     <div>
-      <h1 className="text-2xl font-semibold tracking-tight">{f.shopsTitle}</h1>
+      <h1 className="text-2xl font-bold">{f.shopsTitle}</h1>
       <p className="mt-1 text-sm text-muted">
         {fmt(count === 1 ? f.shopCountOne : f.shopCountMany, { n: count })}
         {quiet > 0 && fmt(f.shopsQuiet, { n: quiet })}
@@ -78,7 +78,7 @@ export function ShopsView() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder={f.searchPlaceholder}
           aria-label={f.searchAria}
-          className="min-h-12 w-full rounded-xl border border-line bg-bg pl-11 pr-4 text-base placeholder:text-muted/70 focus:border-accent"
+          className="min-h-12 w-full rounded-lg border border-line-strong bg-bg pl-11 pr-4 text-base placeholder:text-muted/70 focus:border-accent"
         />
       </div>
       <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-1" role="group" aria-label={f.filterAria}>
@@ -101,7 +101,7 @@ export function ShopsView() {
                 <button
                   type="button"
                   onClick={() => go(`#/shop/${encodeURIComponent(shop.id)}`)}
-                  className="flex min-h-20 w-full items-center gap-3 rounded-2xl border border-line bg-bg p-4 text-left hover:bg-surface"
+                  className="flex min-h-20 w-full items-center gap-3 rounded-2xl border border-line bg-bg p-4 text-left shadow-xs transition-colors hover:border-line-strong hover:bg-canvas"
                 >
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-semibold">{shop.shopName}</p>

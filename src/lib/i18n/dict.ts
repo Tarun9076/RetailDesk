@@ -2,7 +2,7 @@ export type Lang = "en" | "hi";
 export const LANG_COOKIE = "rd_lang";
 
 const en = {
-  common: { appName: "RetailDesk", signOut: "Sign out", menu: "Menu" },
+  common: { appName: "RetailDesk", signOut: "Sign out", menu: "Menu", tagline: "Stock, your price and every offer. Order in a minute." },
   login: {
     title: "Sign in",
     subtitle: "Enter your shop's mobile number to get a code.",
@@ -49,7 +49,7 @@ const en = {
   home: {
     deskWelcome: "Signed in as {name}",
   },
-  nav: { catalogue: "Catalogue", capture: "Order by message", orders: "Orders" },
+  nav: { catalogue: "Catalogue", capture: "Order by message", captureShort: "Message", orders: "Orders", cart: "Cart" },
   install: {
     download: "Download app",
     sheetTitle: "Get RetailDesk on your phone",
@@ -147,6 +147,16 @@ const en = {
     empty: "No products match your search.",
     maxAvailable: "Only {n} available",
     credit: "Credit available",
+    offers: "Offers",
+    products: "{n} products",
+    productOne: "{n} product",
+    details: "Product details",
+    close: "Close",
+    inStockCases: "{n} cases in stock",
+    addToCart: "Add to cart",
+    done: "Done",
+    schemesTitle: "Offers on this product",
+    creditOf: "{used} of {limit} limit used",
   },
   cart: {
     title: "Your cart",
@@ -161,6 +171,8 @@ const en = {
     gst: "GST",
     total: "Total (incl. GST)",
     credit: "Credit available",
+    continue: "Continue shopping",
+    summary: "Order summary",
     creditWarning: "This order is above your credit limit. It will go to our office for approval before dispatch.",
     note: "Note for the office (optional)",
     place: "Place order",
@@ -200,7 +212,7 @@ const en = {
 export type Dict = typeof en;
 
 const hi: Dict = {
-  common: { appName: "RetailDesk", signOut: "साइन आउट", menu: "मेन्यू" },
+  common: { appName: "RetailDesk", signOut: "साइन आउट", menu: "मेन्यू", tagline: "स्टॉक, आपका रेट और हर ऑफ़र। एक मिनट में ऑर्डर करें।" },
   login: {
     title: "साइन इन",
     subtitle: "कोड पाने के लिए अपनी दुकान का मोबाइल नंबर डालें।",
@@ -247,7 +259,7 @@ const hi: Dict = {
   home: {
     deskWelcome: "{name} के रूप में साइन इन",
   },
-  nav: { catalogue: "कैटलॉग", capture: "मैसेज से ऑर्डर", orders: "ऑर्डर" },
+  nav: { catalogue: "कैटलॉग", capture: "मैसेज से ऑर्डर", captureShort: "मैसेज", orders: "ऑर्डर", cart: "कार्ट" },
   install: {
     download: "ऐप डाउनलोड करें",
     sheetTitle: "RetailDesk अपने फ़ोन में लें",
@@ -345,6 +357,16 @@ const hi: Dict = {
     empty: "कोई सामान नहीं मिला।",
     maxAvailable: "सिर्फ़ {n} उपलब्ध",
     credit: "उपलब्ध उधार",
+    offers: "ऑफ़र",
+    products: "{n} सामान",
+    productOne: "{n} सामान",
+    details: "सामान की जानकारी",
+    close: "बंद करें",
+    inStockCases: "{n} पेटी स्टॉक में",
+    addToCart: "कार्ट में जोड़ें",
+    done: "हो गया",
+    schemesTitle: "इस सामान पर ऑफ़र",
+    creditOf: "{limit} की सीमा में से {used} इस्तेमाल",
   },
   cart: {
     title: "आपका कार्ट",
@@ -359,6 +381,8 @@ const hi: Dict = {
     gst: "GST",
     total: "कुल (GST सहित)",
     credit: "उपलब्ध उधार",
+    continue: "खरीदारी जारी रखें",
+    summary: "ऑर्डर का सार",
     creditWarning: "यह ऑर्डर आपकी उधार सीमा से ज़्यादा है। भेजने से पहले हमारा ऑफ़िस इसे जाँचेगा।",
     note: "ऑफ़िस के लिए संदेश (वैकल्पिक)",
     place: "ऑर्डर दें",

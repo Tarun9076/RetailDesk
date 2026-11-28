@@ -29,7 +29,7 @@ function Delta({ now, before, days }: { now: number; before: number; days: numbe
 
 function Tile({ label, value, children }: { label: string; value: string; children?: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-line p-4">
+    <div className="rounded-2xl border border-line bg-bg shadow-xs p-4">
       <p className="text-sm text-muted">{label}</p>
       <p className="mt-1 text-2xl font-semibold tracking-tight">{value}</p>
       {children}
@@ -83,7 +83,7 @@ export default async function SalesDashboard(props: PageProps<"/desk/dashboard">
 
       {/* the one number the page leads with, then the figures behind it */}
       <div className="mt-6 grid gap-4 lg:grid-cols-3">
-        <section aria-labelledby="hero" className="rounded-2xl border border-line p-6 lg:col-span-1">
+        <section aria-labelledby="hero" className="rounded-2xl border border-line bg-bg shadow-xs p-6 lg:col-span-1">
           <h2 id="hero" className="text-sm text-muted">
             Net sales, {rangeLabel}
           </h2>
@@ -119,7 +119,7 @@ export default async function SalesDashboard(props: PageProps<"/desk/dashboard">
         </div>
       </div>
 
-      <section aria-labelledby="daily" className="mt-6 rounded-2xl border border-line p-5">
+      <section aria-labelledby="daily" className="mt-6 rounded-2xl border border-line bg-bg shadow-xs p-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="daily" className="text-lg font-semibold">
             Net sales per day
@@ -140,7 +140,7 @@ export default async function SalesDashboard(props: PageProps<"/desk/dashboard">
       </section>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-2">
-        <section aria-labelledby="products" className="rounded-2xl border border-line p-5">
+        <section aria-labelledby="products" className="rounded-2xl border border-line bg-bg shadow-xs p-5">
           <h2 id="products" className="text-lg font-semibold">
             Top products
           </h2>
@@ -159,7 +159,7 @@ export default async function SalesDashboard(props: PageProps<"/desk/dashboard">
           )}
         </section>
 
-        <section aria-labelledby="shops" className="rounded-2xl border border-line p-5">
+        <section aria-labelledby="shops" className="rounded-2xl border border-line bg-bg shadow-xs p-5">
           <h2 id="shops" className="text-lg font-semibold">
             Top shops
           </h2>
@@ -179,7 +179,7 @@ export default async function SalesDashboard(props: PageProps<"/desk/dashboard">
         </section>
       </div>
 
-      <section aria-labelledby="channel" className="mt-6 rounded-2xl border border-line p-5">
+      <section aria-labelledby="channel" className="mt-6 rounded-2xl border border-line bg-bg shadow-xs p-5">
         <div className="grid gap-6 lg:grid-cols-[2fr_1fr] lg:items-center">
           <div>
             <h2 id="channel" className="text-lg font-semibold">

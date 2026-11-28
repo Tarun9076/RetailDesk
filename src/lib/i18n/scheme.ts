@@ -26,3 +26,12 @@ export function nextBenefitText(b: NextBenefit, lang: Lang, again = false): stri
     ? `${b.needCases} पेटी और लें, ${p}% छूट पाएँ`
     : `Add ${b.needCases} more ${b.needCases === 1 ? "case" : "cases"} for ${p}% off`;
 }
+
+/** The same scheme in as few words as fit on a badge over a product picture. */
+export function schemeShort(rule: SchemeRule, lang: Lang): string {
+  if (rule.type === "FREE_GOODS") {
+    return lang === "hi" ? `${rule.buyQty} पर ${rule.freeQty} मुफ़्त` : `Buy ${rule.buyQty}, get ${rule.freeQty} free`;
+  }
+  const p = rule.percentBp / 100;
+  return lang === "hi" ? `${rule.minQty}+ पेटी पर ${p}% छूट` : `${p}% off on ${rule.minQty}+`;
+}

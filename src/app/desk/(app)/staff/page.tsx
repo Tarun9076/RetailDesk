@@ -38,7 +38,7 @@ export default async function StaffPage() {
             when they leave: they are signed out at once.
           </p>
         </div>
-        <Link href="/desk/account" className="flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-medium hover:bg-surface">
+        <Link href="/desk/account" className="flex min-h-11 items-center rounded-lg border border-line-strong bg-bg px-4 text-sm font-semibold transition-colors hover:bg-surface">
           Change my password
         </Link>
       </div>
@@ -47,7 +47,7 @@ export default async function StaffPage() {
         <StaffManager staff={rows} />
       </div>
 
-      <section aria-labelledby="staff-history" className="mt-8 max-w-4xl rounded-2xl border border-line p-5">
+      <section aria-labelledby="staff-history" className="mt-8 max-w-4xl rounded-2xl border border-line bg-bg shadow-xs p-5">
         <h2 id="staff-history" className="text-lg font-semibold">History</h2>
         {events.length === 0 ? (
           <p className="mt-3 text-sm text-muted">Nothing recorded yet.</p>

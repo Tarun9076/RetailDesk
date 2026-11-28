@@ -5,7 +5,7 @@ const SIZES = new Set([180, 192, 512]);
 /**
  * App icons drawn in code, so there are no image files to keep in step with
  * the brand colour. "maskable" icons fill the whole square and keep the
- * letter in the middle, because Android crops them to a circle or squircle.
+ * mark in the middle, because Android crops them to a circle or squircle.
  */
 export async function GET(req: Request, ctx: RouteContext<"/pwa-icon/[size]">) {
   const { size: raw } = await ctx.params;
@@ -13,7 +13,9 @@ export async function GET(req: Request, ctx: RouteContext<"/pwa-icon/[size]">) {
   if (!SIZES.has(size)) return new Response("Not found", { status: 404 });
 
   const maskable = new URL(req.url).searchParams.get("maskable") === "1";
-  const letter = Math.round(size * (maskable ? 0.5 : 0.62));
+  // The mark (a case of goods, as in the app's header) fills about half the icon, or less when it is
+  // maskable, because Android crops those to a circle or a rounded square.
+  const mark = Math.round(size * (maskable ? 0.5 : 0.6));
 
   return new ImageResponse(
     (
@@ -24,14 +26,14 @@ export async function GET(req: Request, ctx: RouteContext<"/pwa-icon/[size]">) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#1b6b47",
-          color: "#ffffff",
-          fontSize: letter,
-          fontWeight: 700,
+          background: "#11694a",
           borderRadius: maskable ? 0 : Math.round(size * 0.22),
         }}
       >
-        R
+        <svg width={mark} height={mark} viewBox="6 6 20 20" fill="none">
+          <path d="M8.5 12.2 16 8.5l7.5 3.7v7.6L16 23.5l-7.5-3.7z" stroke="#ffffff" strokeWidth="1.9" strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M8.5 12.2 16 16l7.5-3.8M16 16v7.5" stroke="#ffffff" strokeWidth="1.9" strokeLinejoin="round" strokeLinecap="round" />
+        </svg>
       </div>
     ),
     {

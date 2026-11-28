@@ -110,7 +110,7 @@ export default async function ProductPage(props: PageProps<"/desk/catalogue/[id]
         </div>
       </div>
 
-      <section aria-labelledby="history" className="mt-6 rounded-2xl border border-line p-5">
+      <section aria-labelledby="history" className="mt-6 rounded-2xl border border-line bg-bg shadow-xs p-5">
         <h2 id="history" className="text-lg font-semibold">History</h2>
         {sku.events.length === 0 ? (
           <p className="mt-3 text-sm text-muted">No changes recorded yet.</p>

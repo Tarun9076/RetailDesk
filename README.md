@@ -7,7 +7,7 @@ Shopkeepers see stock, their own price and the current scheme, and order in abou
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase-4169E1?logo=postgresql&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-301%20passing-1B6B47)
+![Tests](https://img.shields.io/badge/tests-308%20passing-1B6B47)
 
 **[Live app](https://retaildesk-pied.vercel.app)** · **[Deployment guide](deployment.md)** · **[Scope and assumptions](docs/scope.md)**
 
@@ -141,7 +141,7 @@ The full guide (environment variables, deployment to Vercel and Supabase, backup
 | `npm run db:seed` | Wipe and recreate the demo data |
 | `npm run db:backup` / `db:restore` | Save every table to a file, or load a backup into an empty database |
 | `npm run desk:reset` | Set a desk password from the command line |
-| `npm run photos` | Resize photos in `product-photos/` and link them to products |
+| `npm run photos` | Crop and resize photos in `product-photos/` (named by product code) into `public/products/` and update the photo map |
 
 ## Project structure
 
@@ -174,7 +174,7 @@ docs/                   Scope and assumptions, screenshots
 npm test
 ```
 
-301 unit tests cover the logic where a mistake would cost money or trust: the scheme engine (with property tests against an independent calculator), order building and credit, sign-in and session rules, AI reading and matching for text and photos, Tally and Excel output, dashboard maths, the offline queue and catalogue rules.
+308 unit tests cover the logic where a mistake would cost money or trust: the scheme engine (with property tests against an independent calculator), order building and credit, sign-in and session rules, AI reading and matching for text and photos, Tally and Excel output, dashboard maths, the offline queue and catalogue rules.
 
 Beyond unit tests, scripts were run against a production build and a real database for concurrency (two buyers for the last stock), permissions, stock changes, sign-in, photo capture, and a backup restored and compared row by row. Test data was removed afterwards.
 

@@ -163,7 +163,7 @@ export function StaffManager({ staff }: { staff: StaffRow[] }) {
 
       {error && <ErrorNote>{error}</ErrorNote>}
 
-      <section aria-labelledby="staff-list" className="rounded-2xl border border-line">
+      <section aria-labelledby="staff-list" className="rounded-2xl border border-line bg-bg shadow-xs">
         <h2 id="staff-list" className="sr-only">Desk accounts</h2>
         <ul className="divide-y divide-line">
           {staff.map((s) => (

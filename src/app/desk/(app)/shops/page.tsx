@@ -61,7 +61,7 @@ export default async function ShopsPage(props: PageProps<"/desk/shops">) {
       : [];
 
   const stat = (label: string, n: number, tone: string) => (
-    <div className="rounded-2xl border border-line p-4">
+    <div className="rounded-2xl border border-line bg-bg shadow-xs p-4">
       <p className="text-sm text-muted">{label}</p>
       <p className={`mt-1 text-2xl font-semibold ${tone}`}>{n}</p>
     </div>
@@ -71,7 +71,7 @@ export default async function ShopsPage(props: PageProps<"/desk/shops">) {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h1 className="text-2xl font-semibold tracking-tight">Shops</h1>
-        <Link href="/desk/shops/new" className="flex min-h-11 items-center rounded-xl bg-accent px-4 text-sm font-medium text-white hover:bg-accent-strong">
+        <Link href="/desk/shops/new" className="flex min-h-11 items-center rounded-lg bg-accent px-4 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-accent-strong">
           Add a shop
         </Link>
       </div>
@@ -118,14 +118,14 @@ export default async function ShopsPage(props: PageProps<"/desk/shops">) {
             <p className="mt-4 text-muted">No shop is switched off.</p>
           </div>
         ) : (
-          <ul className="mt-4 divide-y divide-line rounded-2xl border border-line">
+          <ul className="mt-4 divide-y divide-line rounded-2xl border border-line bg-bg shadow-xs">
             {switchedOff.map((s) => (
               <li key={s.id} className="flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
                   <p className="font-semibold">{s.shopName}</p>
                   <p className="text-sm text-muted">{s.name} · {s.city}</p>
                 </div>
-                <Link href={`/desk/shops/${s.id}`} className="flex min-h-12 items-center rounded-xl border border-line px-4 text-sm font-medium hover:bg-surface">
+                <Link href={`/desk/shops/${s.id}`} className="flex min-h-12 items-center rounded-lg border border-line-strong bg-bg px-4 text-sm font-semibold transition-colors hover:bg-surface">
                   Open and switch on
                 </Link>
               </li>
@@ -138,7 +138,7 @@ export default async function ShopsPage(props: PageProps<"/desk/shops">) {
           <p className="mt-4 text-muted">Every shop has ordered within the last {QUIET_AFTER_DAYS} days.</p>
         </div>
       ) : (
-        <ul className="mt-4 divide-y divide-line rounded-2xl border border-line">
+        <ul className="mt-4 divide-y divide-line rounded-2xl border border-line bg-bg shadow-xs">
           {list.map((r) => (
             <li key={r.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
@@ -163,13 +163,13 @@ export default async function ShopsPage(props: PageProps<"/desk/shops">) {
               <div className="flex shrink-0 gap-2">
                 <Link
                   href={`/desk/shops/${r.id}`}
-                  className="flex min-h-12 items-center rounded-xl border border-line px-4 text-sm font-medium hover:bg-surface"
+                  className="flex min-h-12 items-center rounded-lg border border-line-strong bg-bg px-4 text-sm font-semibold transition-colors hover:bg-surface"
                 >
                   Edit
                 </Link>
                 <a
                   href={`tel:${r.phone}`}
-                  className="flex min-h-12 items-center gap-2 rounded-xl border border-line px-4 text-sm font-medium hover:bg-surface"
+                  className="flex min-h-12 items-center gap-2 rounded-lg border border-line-strong bg-bg px-4 text-sm font-semibold transition-colors hover:bg-surface"
                 >
                   <Phone size={16} aria-hidden /> Call
                 </a>
@@ -177,7 +177,7 @@ export default async function ShopsPage(props: PageProps<"/desk/shops">) {
                   href={waLink(r)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-12 items-center gap-2 rounded-xl bg-accent px-4 text-sm font-medium text-white hover:bg-accent-strong"
+                  className="flex min-h-12 items-center gap-2 rounded-lg bg-accent px-4 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-accent-strong"
                 >
                   <MessageCircle size={16} aria-hidden /> WhatsApp
                 </a>

@@ -1,18 +1,16 @@
-import { AppHeader } from "@/components/app-header";
-import { DeskNav } from "@/components/desk/desk-nav";
+import { DeskShell } from "@/components/desk/desk-shell";
 import { requireDesk } from "@/lib/auth/dal";
+import { db } from "@/lib/db";
+import { dictionaries } from "@/lib/i18n/dict";
 
 export default async function DeskLayout({ children }: LayoutProps<"/desk">) {
   const user = await requireDesk();
+  // The count beside "Orders": what is waiting for the desk right now. It refreshes with the queue.
+  const attention = await db.order.count({ where: { status: { in: ["PLACED", "ON_HOLD"] } } });
+  // The office works in English whatever language a shopkeeper last chose on this computer.
   return (
-    <>
-      {/* The office works in English and on a big screen: use the whole window. */}
-      <AppHeader subtitle={user.name} signOutTo="/desk/login" showLanguage={false} fluid />
-      <DeskNav />
-      {/* Side padding grows with the screen, and keeps clear of a phone's notch in landscape. */}
-      <main className="w-full flex-1 py-6 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:px-6 lg:px-8 2xl:px-12">
-        {children}
-      </main>
-    </>
+    <DeskShell userName={user.name} attention={attention} install={dictionaries.en.install}>
+      {children}
+    </DeskShell>
   );
 }

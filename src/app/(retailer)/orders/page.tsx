@@ -1,7 +1,9 @@
-import { ClipboardList } from "lucide-react";
+import { ChevronRight, ClipboardList } from "lucide-react";
 import Link from "next/link";
+import { EmptyState } from "@/components/kit/empty-state";
 import { OrderStatus } from "@/components/retailer/order-status";
 import { RepeatOrderButton } from "@/components/retailer/repeat-order-button";
+import { buttonStyles } from "@/components/ui";
 import { requireRetailer } from "@/lib/auth/dal";
 import { db } from "@/lib/db";
 import { fmt, plural } from "@/lib/i18n/dict";
@@ -23,38 +25,39 @@ export default async function OrdersPage() {
 
   return (
     <div className="mx-auto max-w-2xl md:max-w-none">
-      <h1 className="text-2xl font-semibold tracking-tight">{t.orders.title}</h1>
+      <h1 className="text-2xl font-bold">{t.orders.title}</h1>
 
       {orders.length === 0 ? (
-        <div className="flex flex-col items-center py-20 text-center">
-          <ClipboardList size={40} aria-hidden className="text-muted" />
-          <p className="mt-4 text-muted">{t.orders.empty}</p>
-          <Link
-            href="/catalogue"
-            className="mt-6 flex min-h-14 items-center rounded-xl bg-accent px-6 font-medium text-white hover:bg-accent-strong"
-          >
-            {t.orders.back}
-          </Link>
-        </div>
+        <EmptyState
+          icon={ClipboardList}
+          title={t.orders.empty}
+          action={
+            <Link href="/catalogue" className={buttonStyles({ size: "md", inline: true })}>
+              {t.orders.back}
+            </Link>
+          }
+        />
       ) : (
-        // A list on a phone, a grid of cards on a tablet or laptop.
-        // A plain list on a phone (rules between rows, no boxes); quiet cards on a tablet or laptop.
-        <ul className="mt-4 divide-y divide-line md:grid md:grid-cols-2 md:gap-4 md:divide-y-0 lg:grid-cols-3">
+        // One card per order: a column on a phone, a grid on a tablet or laptop.
+        <ul className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {orders.map((o) => (
-            <li key={o.id} className="py-4 md:rounded-2xl md:border md:border-line md:p-5">
-              <Link href={`/orders/${o.id}`} className="block">
+            <li key={o.id} className="flex flex-col rounded-2xl border border-line bg-bg shadow-xs">
+              <Link href={`/orders/${o.id}`} className="block rounded-t-2xl p-4 pb-3 transition-colors hover:bg-canvas">
                 <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="font-medium">{fmt(t.orders.number, { n: o.number })}</p>
-                    <p className="text-sm text-muted">
+                  <div className="min-w-0">
+                    <p className="font-semibold">{fmt(t.orders.number, { n: o.number })}</p>
+                    <p className="text-[13px] text-muted">
                       {formatDate(o.createdAt, lang)} · {fmt(plural(o.lines.length, t.orders.itemsOne, t.orders.items), { n: o.lines.length })}
                     </p>
                   </div>
                   <OrderStatus status={o.status} t={t.orders.status} />
                 </div>
-                <p className="mt-2 text-xl font-semibold tracking-tight tabular-nums">{formatPaise(o.totalPaise)}</p>
+                <p className="mt-3 flex items-center justify-between text-xl font-bold tabular-nums">
+                  {formatPaise(o.totalPaise)}
+                  <ChevronRight size={18} aria-hidden className="text-subtle" />
+                </p>
               </Link>
-              <div className="mt-3">
+              <div className="mt-auto border-t border-line px-2 py-1">
                 <RepeatOrderButton lines={o.lines} label={t.orders.repeat} />
               </div>
             </li>

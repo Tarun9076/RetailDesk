@@ -32,7 +32,7 @@ export function SalesmanStatus({ id, name, active, shops }: { id: string; name: 
     return (
       <div className="flex items-center justify-end gap-2">
         <span className="rounded-full bg-surface px-2.5 py-1 text-xs font-medium text-muted">Switched off</span>
-        <button type="button" disabled={busy} onClick={() => void set(true)} className="min-h-11 rounded-xl border border-line px-3 text-sm font-medium hover:bg-surface">
+        <button type="button" disabled={busy} onClick={() => void set(true)} className="min-h-11 rounded-lg border border-line-strong bg-bg px-3 text-sm font-semibold transition-colors hover:bg-surface">
           Switch on
         </button>
       </div>
@@ -47,7 +47,7 @@ export function SalesmanStatus({ id, name, active, shops }: { id: string; name: 
         <button type="button" disabled={busy} onClick={() => void set(false)} className="min-h-11 rounded-xl bg-danger px-3 text-sm font-medium text-white">
           {busy ? "Switching off…" : "Yes, switch off"}
         </button>
-        <button type="button" onClick={() => setConfirming(false)} className="min-h-11 rounded-xl border border-line px-3 text-sm font-medium hover:bg-surface">
+        <button type="button" onClick={() => setConfirming(false)} className="min-h-11 rounded-lg border border-line-strong bg-bg px-3 text-sm font-semibold transition-colors hover:bg-surface">
           Keep
         </button>
       </div>
@@ -56,7 +56,7 @@ export function SalesmanStatus({ id, name, active, shops }: { id: string; name: 
   return (
     <div className="flex items-center justify-end gap-2">
       {error && <span role="alert" className="text-xs text-danger">Failed</span>}
-      <button type="button" onClick={() => setConfirming(true)} className="min-h-11 rounded-xl border border-line px-3 text-sm font-medium text-muted hover:bg-surface">
+      <button type="button" onClick={() => setConfirming(true)} className="min-h-11 rounded-lg border border-line-strong bg-bg px-3 text-sm font-semibold text-muted transition-colors hover:bg-surface">
         Switch off
       </button>
     </div>

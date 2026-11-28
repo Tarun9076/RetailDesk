@@ -82,7 +82,7 @@ npm run dev            # open http://localhost:3000
 ### Checks and the production build
 
 ```bash
-npm test                     # 301 unit tests in 22 files (Vitest)
+npm test                     # 308 unit tests in 24 files (Vitest)
 npx tsc --noEmit             # type check
 npm run lint
 npm run build && npm start   # production build, http://localhost:3000
@@ -92,7 +92,7 @@ Use the production build to try **offline salesman mode** and the installable ap
 
 ### Good to know
 
-- `npm run db:seed` can be run again at any time. It **wipes and recreates the demo data**, including any orders you made. It links the product photos in `public/products` again.
+- `npm run db:seed` can be run again at any time. It **wipes and recreates the demo data**, including any orders you made. Product photos are part of the code (see Product photos below), so seeding does not touch them.
 - Without `GEMINI_API_KEY`, *Order by message* still works with a simpler built-in reader, but **photo of a list** needs the key.
 - With `SMS_PROVIDER=console`, a code for a number that is not in `OTP_TEST_NUMBERS` is printed in the terminal running the app. This mode is refused in production.
 
@@ -108,7 +108,7 @@ Use the production build to try **offline salesman mode** and the installable ap
 | Region | Vercel function region **Mumbai (`bom1`)**, set in `vercel.json` | Same region as the database. Measured round trip to the database from India is about 33 ms; from a US region it was 200+ ms per query. |
 | Database | **Supabase Postgres** | The app connects through the **transaction pooler** (port 6543). Vercel cannot use the direct connection, which is IPv6 only. |
 | Migrations and seed | Run **from a developer machine**, against the direct connection (port 5432) | `npm run db:deploy`, then `npm run db:seed`. They are not part of the Vercel build. |
-| Product photos | **Static files in the repo** (`public/products`) | Served by Vercel's network and cached for a year. |
+| Product photos | **Static files in the repo** (`public/products`), listed in `src/lib/product-photo-map.ts` | Served by Vercel's network and cached for a year. They ship with the code, so the database holds none of them. |
 | SMS | **Twilio** (Programmable Messaging) | A real SMS is sent for any number that is not a demo number. |
 | AI | **Google Gemini** | Reads an order message or a photo of a list into lines. Pictures are not stored. |
 
@@ -127,13 +127,13 @@ Commit and push to `main`. If the change touches the database, run `npm run db:d
 
 ### Product photos
 
-The catalogue shows a drawn pack for every product until it has a photo. Photos are resized to 480 px WebP files of about 10 KB so the catalogue stays fast on 3G.
+The catalogue shows a drawn pack for every product until it has a photo. Photos are cropped square around the interesting part and resized to 480 px WebP files of 5 to 35 KB, so the catalogue stays fast on 3G.
 
 1. Put one photo per product in a `product-photos/` folder (not committed), named by product code, for example `product-photos/SKU-BS-075.jpg`.
-2. Run `npm run photos -- --dry` to preview, then `npm run photos`. This writes small files to `public/products/` and links them to the products.
-3. Commit `public/products/` and push, so Vercel serves them.
+2. Run `npm run photos -- --dry` to preview, then `npm run photos`. This writes small files to `public/products/` and updates the map in `src/lib/product-photo-map.ts`. It does not touch the database.
+3. Commit `public/products/` and `src/lib/product-photo-map.ts`, and push, so Vercel serves the app and its pictures together.
 
-Eleven of the twelve products have a photo. *Detergent powder 500 g* shows its drawn pack.
+All twelve products have a photo. A photo address typed on a product in the desk's Catalogue screen takes priority over the shipped photo.
 
 ---
 
@@ -277,6 +277,6 @@ Honest notes on what is not done or not proven:
 | `SMS_PROVIDER=console` refused | That mode is blocked when `NODE_ENV=production`. Use `npm run dev` locally |
 | *Order by message* says it used a simpler method | `GEMINI_API_KEY` is missing, the model is busy, or the quota is used up |
 | Photo of a list says it could not be read right now | The same causes, or a slow connection. Typing the list always works |
-| Products show drawings, not photos | The photo is not committed or not linked: see [Product photos](#product-photos) |
+| Products show drawings, not photos | The photo is not committed or is missing from `src/lib/product-photo-map.ts`: see [Product photos](#product-photos) |
 | Offline mode does nothing | Use the production build (`npm run build && npm start`) or the live site; the service worker does not run in `npm run dev` |
 | `/api/health` returns 503 | The database cannot be reached. Check Supabase and `DATABASE_URL` |

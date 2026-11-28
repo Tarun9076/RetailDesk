@@ -150,7 +150,7 @@ export function EditShopForm({
         </div>
       </div>
 
-      <div className="mt-5 rounded-xl border border-line p-4">
+      <div className="mt-5 rounded-xl border border-line bg-bg shadow-xs p-4">
         <label className="flex min-h-11 cursor-pointer items-center gap-3 text-base font-medium">
           <input
             type="checkbox"

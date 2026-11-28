@@ -57,7 +57,7 @@ export function AddShopForm({ salesmen }: { salesmen: { id: string; name: string
     setBusy(false);
   }
 
-  const input = "min-h-12 w-full rounded-xl border border-line bg-bg px-4 text-base focus:border-accent";
+  const input = "min-h-12 w-full rounded-lg border border-line-strong bg-bg px-4 text-base focus:border-accent";
   const label = "mb-1 block text-sm font-medium text-muted";
   return (
     <form onSubmit={submit} className="mt-6 max-w-2xl space-y-4">
@@ -100,7 +100,7 @@ export function AddShopForm({ salesmen }: { salesmen: { id: string; name: string
         </select>
       </div>
       {error && <ErrorNote>{error}</ErrorNote>}
-      <button type="submit" disabled={busy} className="min-h-14 rounded-xl bg-accent px-8 text-base font-medium text-white hover:bg-accent-strong disabled:bg-accent/50">
+      <button type="submit" disabled={busy} className="min-h-14 rounded-lg bg-accent px-8 text-base font-semibold text-white shadow-xs transition-colors hover:bg-accent-strong disabled:bg-accent/50">
         {busy ? "Adding…" : "Add shop"}
       </button>
     </form>

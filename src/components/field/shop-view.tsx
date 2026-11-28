@@ -85,11 +85,11 @@ function Browse({ shop }: { shop: FieldShop }) {
     <>
       <CatalogueView t={t} />
       {count > 0 && (
-        <div className="pointer-events-none fixed inset-x-0 bottom-0 z-20 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6">
+        <div className="pointer-events-none fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 px-3 pb-2.5 sm:px-6 md:bottom-0 md:pb-5">
           <button
             type="button"
             onClick={() => go(`#/shop/${encodeURIComponent(shop.id)}/cart`)}
-            className="pointer-events-auto mx-auto flex min-h-14 w-full max-w-xl items-center justify-between gap-3 rounded-2xl bg-accent pl-5 pr-4 text-white shadow-[0_10px_30px_rgba(20,82,54,0.35)] transition-colors hover:bg-accent-strong"
+            className="pointer-events-auto mx-auto flex min-h-14 w-full max-w-xl items-center justify-between gap-3 animate-rise rounded-2xl bg-accent pl-4 pr-4 text-white shadow-lg transition-colors hover:bg-accent-strong"
           >
             <span className="flex min-w-0 items-center gap-2 text-[15px] font-medium">
               <ShoppingBag size={20} aria-hidden className="shrink-0" />
@@ -166,7 +166,7 @@ function FieldCart({ shop }: { shop: FieldShop }) {
     <div className="mx-auto max-w-2xl lg:max-w-none">
       <h2 className="text-xl font-semibold tracking-tight">{f.reviewOrder}</h2>
       <div className="mt-3 lg:grid lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start lg:gap-8">
-        <ul className="divide-y divide-line rounded-2xl border border-line">
+        <ul className="divide-y divide-line rounded-2xl border border-line bg-bg shadow-xs">
           {priced.lines.map((line) => {
             const item = byId.get(line.skuId)!;
             const name = lang === "hi" && item.nameHi ? item.nameHi : item.name;
@@ -250,7 +250,7 @@ function FieldCart({ shop }: { shop: FieldShop }) {
             maxLength={200}
             onChange={(e) => setNote(e.target.value)}
             lang={lang}
-            className="mt-1 min-h-12 w-full rounded-xl border border-line bg-bg px-4 text-base focus:border-accent"
+            className="mt-1 min-h-12 w-full rounded-lg border border-line-strong bg-bg px-4 text-base focus:border-accent"
           />
 
           {error && (

@@ -51,7 +51,7 @@ export default async function ShopPage(props: PageProps<"/desk/shops/[id]">) {
           ["Open orders", formatPaise(credit.openOrdersPaise)],
           ["Credit left", formatPaise(credit.availablePaise)],
         ].map(([k, val]) => (
-          <div key={k} className="rounded-2xl border border-line p-4">
+          <div key={k} className="rounded-2xl border border-line bg-bg shadow-xs p-4">
             <p className="text-sm text-muted">{k}</p>
             <p className={`mt-1 text-xl font-semibold ${k === "Credit left" && credit.availablePaise < 0 ? "text-danger" : ""}`}>{val}</p>
           </div>
@@ -77,7 +77,7 @@ export default async function ShopPage(props: PageProps<"/desk/shops/[id]">) {
         />
 
         <div className="space-y-6">
-          <section aria-labelledby="recent" className="rounded-2xl border border-line p-5">
+          <section aria-labelledby="recent" className="rounded-2xl border border-line bg-bg shadow-xs p-5">
             <h2 id="recent" className="text-lg font-semibold">Recent orders</h2>
             {shop.orders.length === 0 ? (
               <p className="mt-3 text-sm text-muted">No orders yet.</p>
@@ -101,7 +101,7 @@ export default async function ShopPage(props: PageProps<"/desk/shops/[id]">) {
             )}
           </section>
 
-          <section aria-labelledby="history" className="rounded-2xl border border-line p-5">
+          <section aria-labelledby="history" className="rounded-2xl border border-line bg-bg shadow-xs p-5">
             <h2 id="history" className="text-lg font-semibold">History</h2>
             {shop.events.length === 0 ? (
               <p className="mt-3 text-sm text-muted">No changes recorded yet.</p>

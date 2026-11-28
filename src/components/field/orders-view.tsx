@@ -88,7 +88,7 @@ export function OrdersView() {
           type="button"
           onClick={() => void syncNow()}
           disabled={syncing || !online}
-          className="flex min-h-12 shrink-0 items-center gap-2 rounded-xl border border-line px-4 text-sm font-medium hover:bg-surface disabled:opacity-50"
+          className="flex min-h-12 shrink-0 items-center gap-2 rounded-lg border border-line-strong bg-bg px-4 text-sm font-semibold transition-colors hover:bg-surface disabled:opacity-50"
         >
           <RefreshCw size={16} aria-hidden className={syncing ? "animate-spin" : ""} />
           {syncing ? f.sendingEllipsis : f.sendNow}
@@ -108,7 +108,7 @@ export function OrdersView() {
               <OrderLines order={o} lang={lang} />
               <div className="mt-3 flex flex-wrap gap-2">
                 {o.problem?.kind !== "not_your_shop" && (
-                  <button type="button" onClick={() => void edit(o)} className="min-h-11 rounded-xl bg-accent px-4 text-sm font-medium text-white hover:bg-accent-strong">
+                  <button type="button" onClick={() => void edit(o)} className="min-h-11 rounded-lg bg-accent px-4 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-accent-strong">
                     {f.changeAndSend}
                   </button>
                 )}
@@ -136,7 +136,7 @@ export function OrdersView() {
               </div>
               <OrderLines order={o} lang={lang} />
               {o.status === "pending" && (
-                <button type="button" onClick={() => void discard(o)} className="mt-3 min-h-11 rounded-xl border border-line px-4 text-sm font-medium text-muted hover:bg-surface">
+                <button type="button" onClick={() => void discard(o)} className="mt-3 min-h-11 rounded-lg border border-line-strong bg-bg px-4 text-sm font-semibold text-muted transition-colors hover:bg-surface">
                   {f.cancelOrder}
                 </button>
               )}

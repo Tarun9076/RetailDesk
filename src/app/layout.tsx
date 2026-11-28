@@ -24,7 +24,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   // Draw under the notch and home bar; the headers and bottom bars add their own safe-area padding.
   viewportFit: "cover",
-  themeColor: "#1b6b47",
+  themeColor: "#11694a",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {

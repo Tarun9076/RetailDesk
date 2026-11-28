@@ -46,7 +46,7 @@ export default async function CataloguePage(props: PageProps<"/desk/catalogue">)
     .filter((s) => !needle || `${s.name} ${s.nameHi ?? ""} ${s.code} ${s.brand}`.toLowerCase().includes(needle));
 
   const stat = (text: string, n: number, tone: string) => (
-    <div className="rounded-2xl border border-line p-4">
+    <div className="rounded-2xl border border-line bg-bg shadow-xs p-4">
       <p className="text-sm text-muted">{text}</p>
       <p className={`mt-1 text-2xl font-semibold ${tone}`}>{n}</p>
     </div>
@@ -63,7 +63,7 @@ export default async function CataloguePage(props: PageProps<"/desk/catalogue">)
             next sync. Every change is recorded with your name.
           </p>
         </div>
-        <Link href="/desk/catalogue/new" className="flex min-h-11 items-center rounded-xl bg-accent px-4 text-sm font-medium text-white hover:bg-accent-strong">
+        <Link href="/desk/catalogue/new" className="flex min-h-11 items-center rounded-lg bg-accent px-4 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-accent-strong">
           Add a product
         </Link>
       </div>
@@ -101,7 +101,7 @@ export default async function CataloguePage(props: PageProps<"/desk/catalogue">)
             aria-label="Search products"
             className="min-h-11 w-64 max-w-full rounded-xl border border-line bg-bg px-4 text-sm focus:border-accent"
           />
-          <button type="submit" className="min-h-11 rounded-xl border border-line px-4 text-sm font-medium hover:bg-surface">
+          <button type="submit" className="min-h-11 rounded-lg border border-line-strong bg-bg px-4 text-sm font-semibold transition-colors hover:bg-surface">
             Search
           </button>
         </form>
@@ -127,7 +127,7 @@ export default async function CataloguePage(props: PageProps<"/desk/catalogue">)
               const live = s.schemes.filter((x) => schemeStatus({ ...x, type: x.type, buyQty: x.buyQty, freeQty: x.freeQty, minQty: x.minQty, percentBp: x.percentBp }, now) === "live");
               const stockTone = s.stockCases === 0 ? "text-danger" : s.stockCases <= LOW_STOCK_CASES ? "text-amber-700" : "text-ink";
               return (
-                <li key={s.id} className="overflow-hidden rounded-2xl border border-line lg:rounded-none lg:border-0">
+                <li key={s.id} className="overflow-hidden rounded-2xl border border-line bg-bg shadow-xs lg:rounded-none lg:border-0">
                   <Link href={`/desk/catalogue/${s.id}`} className={`flex flex-col gap-1.5 px-4 py-4 hover:bg-surface sm:px-5 ${GRID} lg:items-center lg:gap-4`}>
                     <span className="min-w-0">
                       <span className="flex flex-wrap items-center gap-2 font-semibold">

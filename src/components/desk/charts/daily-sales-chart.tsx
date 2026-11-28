@@ -58,7 +58,7 @@ export function DailySalesChart({ points }: { points: DayPoint[] }) {
       </div>
 
       {asTable ? (
-        <div id={tableId} className="max-h-80 overflow-auto rounded-xl border border-line">
+        <div id={tableId} className="max-h-80 overflow-auto rounded-xl border border-line bg-bg shadow-xs">
           <table className="w-full text-left text-sm">
             <thead className="sticky top-0 bg-surface text-muted">
               <tr>

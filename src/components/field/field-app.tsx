@@ -3,6 +3,7 @@
 import { CloudOff, LogOut, RefreshCw, Store, ClipboardList, TriangleAlert, WifiOff } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { DownloadAppButton } from "@/components/install/download-app-button";
+import { LogoMark } from "@/components/kit/logo";
 import { Button } from "@/components/ui";
 import { timeAgo } from "@/lib/field/ago";
 import { isStale, isUnsent, type QueuedOrder } from "@/lib/field/queue";
@@ -257,57 +258,85 @@ export function FieldApp({ initialLang }: { initialLang: Lang }) {
   const ctx: FieldContextValue = { lang, t, f, snapshot, queue, online, syncing, syncNow, reloadQueue, go };
   const stale = isStale(snapshot.syncedAt);
 
-  const tab = (active: boolean) =>
-    `relative flex min-h-12 flex-1 items-center justify-center gap-2 border-b-2 px-3 text-sm font-medium ${
-      active ? "border-accent text-accent" : "border-transparent text-muted hover:bg-surface"
+  const topTab = (active: boolean) =>
+    `relative flex items-center gap-2 px-3 text-sm font-semibold transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full ${
+      active ? "text-ink after:bg-accent" : "text-muted after:bg-transparent hover:text-ink"
     }`;
+  const bottomTab = (active: boolean) =>
+    `flex min-h-14 flex-col items-center justify-center gap-0.5 px-1 text-[11px] font-semibold leading-tight transition-colors ${active ? "text-accent" : "text-muted"}`;
+  const unseen = unsent.length + attention.length;
+  const onOrders = route.name === "orders";
 
   return (
     <FieldContext.Provider value={ctx}>
-      <header className="sticky-header sticky top-0 z-10 border-b border-line bg-bg/95 pt-[env(safe-area-inset-top)] backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 py-2 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:px-6">
-          <div className="min-w-[5.75rem] flex-1">
-            <p className="whitespace-nowrap text-base font-semibold tracking-tight text-accent">{appName}</p>
-            <p className="truncate text-xs text-muted">{user.name} · {f.salesmanRole}</p>
+      <header className="sticky-header sticky top-0 z-30 border-b border-line bg-bg/95 pt-[env(safe-area-inset-top)] backdrop-blur">
+        <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(0.5rem,env(safe-area-inset-right))] sm:px-6">
+          <LogoMark size={32} className="shrink-0 text-accent" />
+          <div className="min-w-0 flex-1 md:flex-none md:pr-4">
+            <p className="truncate text-[15px] font-semibold leading-tight">{user.name}</p>
+            <p className="truncate text-[11px] font-medium leading-tight text-muted">{appName} · {f.salesmanRole}</p>
           </div>
-          <div className="flex shrink-0 items-center gap-1">
+          {/* The same two tabs sit in the header on a tablet or laptop, and at the bottom on a phone. */}
+          <nav aria-label={f.navAria} className="ml-1 hidden flex-1 items-stretch gap-1 md:flex">
+            <button type="button" className={topTab(!onOrders)} onClick={() => go("#/")}>
+              <Store size={18} aria-hidden /> {f.navShops}
+            </button>
+            <button type="button" className={topTab(onOrders)} onClick={() => go("#/orders")}>
+              <ClipboardList size={18} aria-hidden /> {f.navOrders}
+              {unseen > 0 && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900">{unseen}</span>}
+            </button>
+          </nav>
+          <div className="ml-auto flex shrink-0 items-center gap-1">
             <SyncPill f={f} ago={ago} online={online} syncing={syncing} unsent={unsent.length} syncedAt={snapshot.syncedAt} onTap={() => void syncNow()} />
-            <DownloadAppButton t={tInstall} />
+            <div className="hidden min-[420px]:block">
+              <DownloadAppButton t={tInstall} />
+            </div>
             {/* One button showing the other language, so the header still fits a 320 px phone. */}
             <button
               type="button"
               onClick={switchLang}
               lang={lang === "hi" ? "en" : "hi"}
               aria-label={lang === "hi" ? "Switch to English" : "हिन्दी में बदलें"}
-              className="flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line px-2 text-sm font-medium text-ink hover:bg-surface"
+              className="flex min-h-10 min-w-10 items-center justify-center rounded-lg border border-line-strong bg-bg px-2 text-[13px] font-semibold text-ink-2 hover:bg-surface"
             >
               {lang === "hi" ? "EN" : "हिं"}
             </button>
             <button
               type="button"
-              aria-label={signOutLabel}
               onClick={() => (unsent.length > 0 || attention.length > 0 ? setConfirmSignOut(true) : void doSignOut())}
-              className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full px-2 text-sm font-medium text-muted hover:bg-surface min-[420px]:px-4"
+              className="flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-[13px] font-semibold text-ink-2 transition-colors hover:bg-surface"
             >
-              <LogOut size={18} aria-hidden className="min-[420px]:hidden" />
-              <span className="hidden min-[420px]:inline">{signOutLabel}</span>
+              <LogOut size={16} aria-hidden className="text-muted" />
+              {signOutLabel}
             </button>
           </div>
         </div>
-        <nav aria-label={f.navAria} className="mx-auto flex max-w-6xl pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:px-6">
-          <button type="button" className={tab(route.name !== "orders")} onClick={() => go("#/")}>
-            <Store size={18} aria-hidden /> {f.navShops}
-          </button>
-          <button type="button" className={tab(route.name === "orders")} onClick={() => go("#/orders")}>
-            <ClipboardList size={18} aria-hidden /> {f.navOrders}
-            {unsent.length + attention.length > 0 && (
-              <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900">
-                {unsent.length + attention.length}
-              </span>
-            )}
-          </button>
-        </nav>
       </header>
+
+      <nav
+        aria-label={f.navAria}
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+      >
+        <div className="mx-auto grid max-w-lg grid-cols-2">
+          <button type="button" className={bottomTab(!onOrders)} onClick={() => go("#/")} aria-current={!onOrders ? "page" : undefined}>
+            <span className={`flex h-7 w-14 items-center justify-center rounded-full ${!onOrders ? "bg-accent-soft" : ""}`}>
+              <Store size={21} aria-hidden strokeWidth={!onOrders ? 2.2 : 1.8} />
+            </span>
+            {f.navShops}
+          </button>
+          <button type="button" className={bottomTab(onOrders)} onClick={() => go("#/orders")} aria-current={onOrders ? "page" : undefined}>
+            <span className={`relative flex h-7 w-14 items-center justify-center rounded-full ${onOrders ? "bg-accent-soft" : ""}`}>
+              <ClipboardList size={21} aria-hidden strokeWidth={onOrders ? 2.2 : 1.8} />
+              {unseen > 0 && (
+                <span className="absolute right-2.5 top-0 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-amber-500 px-1 text-[11px] font-bold leading-none text-white ring-2 ring-bg">
+                  {unseen}
+                </span>
+              )}
+            </span>
+            {f.navOrders}
+          </button>
+        </div>
+      </nav>
 
       {!online && (
         <p role="status" className="flex items-center justify-center gap-2 bg-amber-50 px-4 py-2 text-center text-sm text-amber-900">
@@ -320,7 +349,7 @@ export function FieldApp({ initialLang }: { initialLang: Lang }) {
         </p>
       )}
 
-      <main className="mx-auto w-full max-w-6xl flex-1 pb-[calc(7rem+env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-5 sm:px-6">
+      <main className="mx-auto w-full max-w-6xl flex-1 pb-[calc(9rem+env(safe-area-inset-bottom))] md:pb-28 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-5 sm:px-6">
         {route.name === "orders" ? (
           <OrdersView />
         ) : route.name === "shop" ? (
@@ -332,7 +361,7 @@ export function FieldApp({ initialLang }: { initialLang: Lang }) {
 
       {confirmSignOut && (
         <div className="fixed inset-0 z-30 flex items-end justify-center bg-black/40 p-4 sm:items-center" role="dialog" aria-modal="true" aria-labelledby="so-title">
-          <div className="w-full max-w-md rounded-2xl bg-bg p-5">
+          <div className="w-full max-w-md rounded-2xl bg-bg p-5 shadow-lg animate-sheet-in">
             <h2 id="so-title" className="text-lg font-semibold">
               {fmt(unsent.length === 1 ? f.unsentTitleOne : f.unsentTitleMany, { n: unsent.length })}
             </h2>
@@ -397,7 +426,7 @@ function SyncPill({
       onClick={onTap}
       disabled={syncing || !online}
       aria-label={fmt(f.pillAria, { label })}
-      className={`flex min-h-11 items-center gap-1.5 rounded-full px-3 text-xs font-medium ${tone}`}
+      className={`flex min-h-10 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold ${tone}`}
     >
       <RefreshCw size={14} aria-hidden className={syncing ? "animate-spin" : ""} />
       <span className="hidden min-[400px]:inline whitespace-nowrap">{label}</span>

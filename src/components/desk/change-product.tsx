@@ -3,7 +3,7 @@
 import { Pencil } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ErrorNote } from "@/components/ui";
+import { Button, ErrorNote, inputStyles, labelStyles } from "@/components/ui";
 
 export interface SkuOption {
   id: string;
@@ -66,11 +66,11 @@ export function ChangeProduct({
 
   if (!open) {
     return (
-      <div className="mt-2">
+      <div className="mt-1.5">
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-accent hover:bg-accent-soft"
+          className="-ml-2 flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-[13px] font-semibold text-accent transition-colors hover:bg-accent-soft"
         >
           <Pencil size={14} aria-hidden /> Change product
         </button>
@@ -79,16 +79,11 @@ export function ChangeProduct({
   }
 
   return (
-    <div className="mt-2 rounded-xl bg-surface p-3">
-      <label htmlFor={`chg-${lineId}`} className="block text-xs font-medium text-muted">
+    <div className="mt-2 rounded-xl bg-canvas p-3.5 ring-1 ring-line">
+      <label htmlFor={`chg-${lineId}`} className={labelStyles}>
         Correct product
       </label>
-      <select
-        id={`chg-${lineId}`}
-        value={skuId}
-        onChange={(e) => setSkuId(e.target.value)}
-        className="mt-1 min-h-12 w-full rounded-xl border border-line bg-bg px-3 text-base focus:border-accent"
-      >
+      <select id={`chg-${lineId}`} value={skuId} onChange={(e) => setSkuId(e.target.value)} className={inputStyles}>
         {options.map((o) => (
           <option key={o.id} value={o.id} disabled={o.stockCases === 0 && o.id !== currentSkuId}>
             {o.name}
@@ -106,22 +101,12 @@ export function ChangeProduct({
         </div>
       )}
       <div className="mt-3 flex gap-2">
-        <button
-          type="button"
-          disabled={busy || skuId === currentSkuId}
-          onClick={save}
-          className="min-h-11 rounded-xl bg-accent px-4 text-sm font-medium text-white hover:bg-accent-strong disabled:opacity-50"
-        >
+        <Button type="button" size="sm" inline disabled={busy || skuId === currentSkuId} onClick={save}>
           {busy ? "Saving…" : "Save change"}
-        </button>
-        <button
-          type="button"
-          disabled={busy}
-          onClick={() => setOpen(false)}
-          className="min-h-11 rounded-xl border border-line px-4 text-sm font-medium hover:bg-bg"
-        >
+        </Button>
+        <Button type="button" size="sm" inline variant="secondary" disabled={busy} onClick={() => setOpen(false)}>
           Cancel
-        </button>
+        </Button>
       </div>
     </div>
   );

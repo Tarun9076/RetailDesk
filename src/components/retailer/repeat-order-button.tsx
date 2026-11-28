@@ -22,7 +22,7 @@ export function RepeatOrderButton({
         router.push("/cart");
       }}
       // Quiet on purpose: a list of orders is a list of these, and each should not shout.
-      className="-ml-3 flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 text-sm font-medium text-accent transition-colors hover:bg-accent-soft"
+      className="flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 text-sm font-semibold text-accent transition-colors hover:bg-accent-soft"
     >
       <RotateCcw size={16} aria-hidden />
       {label}

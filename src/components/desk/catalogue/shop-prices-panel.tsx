@@ -85,7 +85,7 @@ export function ShopPricesPanel({
       {prices.length === 0 ? (
         <p className="mt-4 rounded-xl bg-surface px-4 py-3 text-sm text-muted">No shop has its own price for this product.</p>
       ) : (
-        <ul className="mt-4 divide-y divide-line rounded-xl border border-line">
+        <ul className="mt-4 divide-y divide-line rounded-xl border border-line bg-bg shadow-xs">
           {prices.map((p) => (
             <li key={p.retailerId} className="flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">

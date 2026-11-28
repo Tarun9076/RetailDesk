@@ -1,9 +1,10 @@
 "use client";
 
-import { Camera, Sparkles, Trash2, TriangleAlert } from "lucide-react";
+import { Camera, ChevronRight, Sparkles, Trash2, TriangleAlert } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Button, ErrorNote } from "@/components/ui";
+import { Badge, type Tone } from "@/components/kit/badge";
+import { Button, ErrorNote, inputStyles } from "@/components/ui";
 import { shrinkPhoto } from "@/lib/capture/shrink";
 import type { CaptureLineDto, CaptureSource, ConfidenceLevel } from "@/lib/capture/types";
 import { fmt, type Dict } from "@/lib/i18n/dict";
@@ -26,11 +27,7 @@ const EXAMPLES = [
   "५ पेटी बिस्कुट, 2 पेटी डिटर्जेंट पाउडर 1 किलो, चाय पत्ती 250 ग्राम 1 पेटी",
 ];
 
-const LEVEL_STYLE: Record<ConfidenceLevel, string> = {
-  high: "bg-accent-soft text-accent",
-  medium: "bg-amber-100 text-amber-900",
-  low: "bg-danger-soft text-danger",
-};
+const LEVEL_TONE: Record<ConfidenceLevel, Tone> = { high: "success", medium: "warning", low: "danger" };
 
 export function CaptureView({ t }: { t: Dict["capture"] }) {
   const router = useRouter();
@@ -201,8 +198,8 @@ export function CaptureView({ t }: { t: Dict["capture"] }) {
   if (phase === "input") {
     return (
       <div className="mx-auto max-w-2xl lg:max-w-3xl">
-        <h1 className="text-2xl font-semibold tracking-tight">{t.title}</h1>
-        <p className="mt-2 text-muted">{t.intro}</p>
+        <h1 className="text-2xl font-bold">{t.title}</h1>
+        <p className="mt-1.5 text-[15px] text-muted">{t.intro}</p>
 
         <input
           ref={photoInput}
@@ -220,15 +217,23 @@ export function CaptureView({ t }: { t: Dict["capture"] }) {
         <button
           type="button"
           onClick={() => photoInput.current?.click()}
-          className="mt-4 flex min-h-16 w-full items-center gap-3 rounded-2xl border border-accent px-4 text-left text-accent hover:bg-accent-soft"
+          className="mt-5 flex w-full items-center gap-4 rounded-2xl border border-line bg-bg p-4 text-left shadow-xs transition-colors hover:border-accent active:bg-accent-soft"
         >
-          <Camera size={24} aria-hidden className="shrink-0" />
-          <span>
-            <span className="block text-base font-medium">{t.photo}</span>
-            <span className="block text-sm text-muted">{t.photoHint}</span>
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+            <Camera size={26} aria-hidden strokeWidth={1.8} />
           </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-base font-semibold">{t.photo}</span>
+            <span className="block text-[13px] leading-snug text-muted">{t.photoHint}</span>
+          </span>
+          <ChevronRight size={20} aria-hidden className="shrink-0 text-subtle" />
         </button>
-        <p className="mt-5 text-center text-sm text-muted">{t.or}</p>
+
+        <div className="my-5 flex items-center gap-3 text-[13px] font-medium text-muted" aria-hidden>
+          <span className="h-px flex-1 bg-line-strong" />
+          {t.or}
+          <span className="h-px flex-1 bg-line-strong" />
+        </div>
 
         <label htmlFor="msg" className="sr-only">
           {t.title}
@@ -237,24 +242,22 @@ export function CaptureView({ t }: { t: Dict["capture"] }) {
           id="msg"
           value={text}
           onChange={(e) => setText(e.target.value.slice(0, 1500))}
-          rows={7}
+          rows={6}
           lang={lang}
           placeholder={t.placeholder}
-          className="mt-2 w-full rounded-xl border border-line bg-bg px-4 py-3 text-base placeholder:text-muted/60 focus:border-accent"
+          className={`${inputStyles} py-3 leading-relaxed`}
         />
-        <div className="mt-1 flex items-center justify-between text-xs text-muted">
-          <span>{text.length}/1500</span>
-        </div>
+        <div className="mt-1 flex items-center justify-end text-xs text-muted tabular-nums">{text.length}/1500</div>
 
-        <div className="mt-3">
-          <p className="mb-2 text-sm text-muted">{t.example}</p>
+        <div className="mt-2">
+          <p className="mb-2 text-[13px] font-medium text-muted">{t.example}</p>
           <div className="flex flex-col gap-2">
             {EXAMPLES.map((ex) => (
               <button
                 key={ex}
                 type="button"
                 onClick={() => setText(ex)}
-                className="min-h-12 rounded-xl border border-line px-4 py-2 text-left text-sm text-muted hover:bg-surface"
+                className="min-h-12 rounded-xl border border-dashed border-line-strong bg-bg px-4 py-2.5 text-left text-sm text-ink-2 transition-colors hover:border-accent hover:bg-accent-soft"
               >
                 {ex}
               </button>
@@ -278,10 +281,10 @@ export function CaptureView({ t }: { t: Dict["capture"] }) {
 
   // review
   return (
-    <div className="mx-auto max-w-2xl pb-24 md:max-w-4xl lg:max-w-5xl">
-      <h1 className="text-2xl font-semibold tracking-tight">{t.title}</h1>
+    <div className="mx-auto max-w-2xl pb-28 md:max-w-4xl lg:max-w-5xl">
+      <h1 className="text-2xl font-bold">{t.title}</h1>
       <p
-        className={`mt-3 flex items-start gap-2 rounded-xl px-4 py-3 text-sm ${
+        className={`mt-3 flex items-start gap-2.5 rounded-xl px-4 py-3 text-sm ${
           source === "ai" && !fromPhoto ? "bg-accent-soft text-accent-strong" : "bg-amber-50 text-amber-900"
         }`}
       >
@@ -318,25 +321,23 @@ export function CaptureView({ t }: { t: Dict["capture"] }) {
             };
             const level = l.skuId === l.dto.skuId ? l.dto.level : "medium";
             return (
-              <li key={l.dto.index} className="rounded-2xl border border-line p-4">
+              <li key={l.dto.index} className="rounded-2xl border border-line bg-bg p-4 shadow-xs">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="text-xs text-muted">{t.youWrote}</p>
-                    <p className="font-medium leading-snug">“{l.dto.original}”</p>
+                    <p className="eyebrow">{t.youWrote}</p>
+                    <p className="mt-0.5 font-semibold leading-snug">“{l.dto.original}”</p>
                   </div>
-                  <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-medium ${LEVEL_STYLE[level]}`}>
-                    {level === "high" ? t.sure : level === "medium" ? t.check : t.notSure}
-                  </span>
+                  <Badge tone={LEVEL_TONE[level]}>{level === "high" ? t.sure : level === "medium" ? t.check : t.notSure}</Badge>
                 </div>
 
-                <label htmlFor={`p-${l.dto.index}`} className="mb-1 mt-3 block text-xs text-muted">
+                <label htmlFor={`p-${l.dto.index}`} className="eyebrow mb-1.5 mt-3.5 block">
                   {t.product}
                 </label>
                 <select
                   id={`p-${l.dto.index}`}
                   value={l.skuId ?? ""}
                   onChange={(e) => patch(l.dto.index, { skuId: e.target.value || null })}
-                  className="min-h-14 w-full rounded-xl border border-line bg-bg px-3 text-base focus:border-accent"
+                  className={`${inputStyles} min-h-14`}
                 >
                   <option value="" disabled>
                     {t.choose}
@@ -357,7 +358,7 @@ export function CaptureView({ t }: { t: Dict["capture"] }) {
                 )}
 
                 {l.unit === "unknown" && s.item && !s.out && (
-                  <div className="mt-3 rounded-xl bg-amber-50 p-3">
+                  <div className="mt-3 rounded-xl bg-amber-50 p-3.5">
                     <p className="text-sm font-medium text-amber-900">{t.unitQuestion}</p>
                     <div className="mt-2 grid grid-cols-2 gap-2">
                       <button type="button" onClick={() => patch(l.dto.index, { unit: "case" })} className="min-h-12 rounded-xl border border-amber-300 bg-bg px-3 text-sm font-medium hover:bg-amber-100">
@@ -412,9 +413,9 @@ export function CaptureView({ t }: { t: Dict["capture"] }) {
       )}
 
       {active.length > 0 && (
-        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-bg/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur">
+        <div className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 border-t border-line bg-bg/95 px-4 py-3 backdrop-blur md:bottom-0 md:pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <div className="mx-auto flex max-w-2xl gap-2 md:max-w-4xl lg:max-w-5xl">
-            <button type="button" onClick={startAgain} className="min-h-14 shrink-0 rounded-xl border border-line px-4 text-sm font-medium text-muted hover:bg-surface">
+            <button type="button" onClick={startAgain} className="min-h-14 shrink-0 rounded-xl border border-line-strong bg-bg px-4 text-sm font-semibold text-ink-2 hover:bg-surface">
               {t.again}
             </button>
             <Button type="button" disabled={blockers > 0 || saving} onClick={addToCart}>

@@ -19,7 +19,7 @@ export async function AuthShell({ children }: { children: React.ReactNode }) {
   const { lang, t } = await getDict();
   return (
     <main className="grid min-h-dvh lg:grid-cols-[5fr_6fr]">
-      <aside className="relative hidden flex-col justify-between overflow-hidden bg-accent-strong p-12 text-white lg:flex">
+      <aside className="relative hidden flex-col justify-between overflow-hidden bg-navy p-12 text-white lg:flex">
         <span className="inline-flex items-center gap-2.5">
           <LogoMark size={34} light />
           <span className="text-xl font-bold tracking-tight">{t.common.appName}</span>

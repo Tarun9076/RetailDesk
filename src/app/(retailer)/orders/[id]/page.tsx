@@ -45,10 +45,10 @@ export default async function OrderDetailPage(props: PageProps<"/orders/[id]">) 
       {/* Straight after placing an order: a clear, calm confirmation before the details. */}
       {isNew && (
         <section
-          className={`mb-5 flex flex-col items-center rounded-2xl px-5 py-7 text-center ${held ? "bg-amber-50 text-amber-900" : "bg-accent-soft text-accent-strong"}`}
+          className={`mb-5 flex flex-col items-center rounded-2xl px-5 py-7 text-center ${held ? "bg-amber-50 text-amber-900" : "bg-success-soft text-success-strong"}`}
         >
           <span
-            className={`flex h-14 w-14 animate-pop items-center justify-center rounded-full text-white ${held ? "bg-amber-500" : "bg-accent"}`}
+            className={`flex h-14 w-14 animate-pop items-center justify-center rounded-full text-white ${held ? "bg-amber-500" : "bg-success"}`}
           >
             {held ? <Clock size={28} aria-hidden /> : <CheckCircle2 size={30} aria-hidden />}
           </span>
@@ -88,9 +88,9 @@ export default async function OrderDetailPage(props: PageProps<"/orders/[id]">) 
                 <p className="font-semibold leading-snug">{lang === "hi" && l.sku.nameHi ? l.sku.nameHi : l.sku.name}</p>
                 <p className="mt-0.5 text-[13px] text-muted">
                   {fmt(plural(l.qtyCases, t.cart.casesOne, t.cart.cases), { n: l.qtyCases })}
-                  {l.freeCases > 0 && <span className="font-semibold text-accent"> · {fmt(t.orders.free, { n: l.freeCases })}</span>}
+                  {l.freeCases > 0 && <span className="font-semibold text-success"> · {fmt(t.orders.free, { n: l.freeCases })}</span>}
                 </p>
-                {l.discountPaise > 0 && <p className="text-[13px] font-medium text-accent tabular-nums">−{formatPaise(l.discountPaise)}</p>}
+                {l.discountPaise > 0 && <p className="text-[13px] font-medium text-success tabular-nums">−{formatPaise(l.discountPaise)}</p>}
               </div>
               <p className="shrink-0 font-semibold tabular-nums">{formatPaise(l.grossPaise - l.discountPaise + l.gstPaise)}</p>
             </li>

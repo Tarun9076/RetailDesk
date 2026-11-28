@@ -50,13 +50,13 @@ export function OrderTimeline({
           {i > 0 && (
             <span
               aria-hidden
-              className={`absolute right-1/2 top-4 h-0.5 w-full -translate-y-1/2 ${s.state === "done" || (s.state !== "todo" && steps[i - 1].state === "done") ? "bg-accent" : "bg-line-strong"}`}
+              className={`absolute right-1/2 top-4 h-0.5 w-full -translate-y-1/2 ${s.state === "done" || (s.state !== "todo" && steps[i - 1].state === "done") ? "bg-success" : "bg-line-strong"}`}
             />
           )}
           <span
             className={`relative z-10 flex h-8 w-8 items-center justify-center rounded-full border-2 ${
               s.state === "done"
-                ? "border-accent bg-accent text-white"
+                ? "border-success bg-success text-white"
                 : s.state === "held"
                   ? "border-amber-500 bg-amber-100 text-amber-800"
                   : s.state === "current"

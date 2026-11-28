@@ -26,7 +26,7 @@ export async function GET(req: Request, ctx: RouteContext<"/pwa-icon/[size]">) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#11694a",
+          background: "#0b1f4d",
           borderRadius: maskable ? 0 : Math.round(size * 0.22),
         }}
       >

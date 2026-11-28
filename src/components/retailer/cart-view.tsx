@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowLeft, ShoppingBag, Tag, Trash2, TriangleAlert } from "lucide-react";
+import { AnimatePresence, m } from "motion/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -101,13 +102,18 @@ export function CartView({
       {/* One column on a phone; items beside a sticky summary once there is room. */}
       <div className="mt-4 lg:grid lg:grid-cols-[minmax(0,1fr)_23rem] lg:items-start lg:gap-8 xl:grid-cols-[minmax(0,1fr)_25rem]">
         <ul className="space-y-3">
+          <AnimatePresence initial={false}>
           {priced.lines.map((line) => {
             const item = byId.get(line.skuId)!;
             const name = lang === "hi" && item.nameHi ? item.nameHi : item.name;
             const { title } = splitProductName(name);
             const max = maxOrderableCases(item.stockCases, item.schemes);
             return (
-              <li key={line.skuId} className="flex gap-3.5 rounded-2xl border border-line bg-bg p-3.5 shadow-xs sm:gap-4 sm:p-4">
+              <m.li
+                key={line.skuId}
+                exit={{ opacity: 0, x: -32, height: 0, marginTop: 0, paddingTop: 0, paddingBottom: 0, borderWidth: 0 }}
+                transition={{ duration: 0.22, ease: [0.2, 0.8, 0.2, 1] }}
+                className="flex gap-3.5 overflow-hidden rounded-2xl border border-line bg-bg p-3.5 shadow-xs sm:gap-4 sm:p-4">
                 <div className="w-20 shrink-0 sm:w-24">
                   <ProductImage name={item.name} brand={item.brand} imageUrl={item.imageUrl} />
                 </div>
@@ -138,7 +144,7 @@ export function CartView({
 
                   <div className="mt-2 space-y-1 text-[13px]">
                     {line.freeCases > 0 && line.appliedScheme && (
-                      <p className="flex items-start gap-1.5 font-semibold text-accent">
+                      <p className="flex items-start gap-1.5 font-semibold text-success">
                         <Tag size={13} aria-hidden className="mt-0.5 shrink-0" />
                         <span>
                           {fmt(t.free, { n: line.freeCases })} · {schemeText(line.appliedScheme, lang)}
@@ -146,7 +152,7 @@ export function CartView({
                       </p>
                     )}
                     {line.discountPaise > 0 && line.appliedScheme && (
-                      <p className="flex items-start gap-1.5 font-semibold text-accent tabular-nums">
+                      <p className="flex items-start gap-1.5 font-semibold text-success tabular-nums">
                         <Tag size={13} aria-hidden className="mt-0.5 shrink-0" />
                         <span>
                           −{formatPaise(line.discountPaise)} · {schemeText(line.appliedScheme, lang)}
@@ -162,9 +168,10 @@ export function CartView({
                     )}
                   </div>
                 </div>
-              </li>
+              </m.li>
             );
           })}
+          </AnimatePresence>
         </ul>
 
         <aside className="mt-4 pb-24 lg:sticky lg:top-20 lg:mt-0 lg:pb-0">
@@ -176,7 +183,7 @@ export function CartView({
                 <dd className="tabular-nums">{formatPaise(priced.subtotalPaise)}</dd>
               </div>
               {priced.discountPaise > 0 && (
-                <div className="flex justify-between font-medium text-accent">
+                <div className="flex justify-between font-medium text-success">
                   <dt>{t.schemeSavings}</dt>
                   <dd className="tabular-nums">−{formatPaise(priced.discountPaise)}</dd>
                 </div>

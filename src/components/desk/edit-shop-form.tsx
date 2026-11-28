@@ -188,7 +188,7 @@ export function EditShopForm({
           {busy ? "Saving…" : switchingOff && confirmOff ? "Switch off and save" : "Save changes"}
         </button>
         {saved && (
-          <span role="status" className="text-sm font-medium text-accent">
+          <span role="status" className="text-sm font-medium text-success">
             {saved}
           </span>
         )}

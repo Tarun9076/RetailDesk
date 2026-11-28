@@ -196,12 +196,12 @@ function FieldCart({ shop }: { shop: FieldShop }) {
                 </div>
                 <div className="mt-2 space-y-1 text-sm">
                   {line.freeCases > 0 && line.appliedScheme && (
-                    <p className="font-medium text-accent">
+                    <p className="font-medium text-success">
                       {fmt(f.freeLine, { n: line.freeCases, scheme: schemeText(line.appliedScheme, lang) })}
                     </p>
                   )}
                   {line.discountPaise > 0 && line.appliedScheme && (
-                    <p className="font-medium text-accent">
+                    <p className="font-medium text-success">
                       −{formatPaise(line.discountPaise)} · {schemeText(line.appliedScheme, lang)}
                     </p>
                   )}
@@ -219,7 +219,7 @@ function FieldCart({ shop }: { shop: FieldShop }) {
               <dd>{formatPaise(priced.subtotalPaise)}</dd>
             </div>
             {priced.discountPaise > 0 && (
-              <div className="flex justify-between text-accent">
+              <div className="flex justify-between text-success">
                 <dt>{f.schemeDiscount}</dt>
                 <dd>−{formatPaise(priced.discountPaise)}</dd>
               </div>

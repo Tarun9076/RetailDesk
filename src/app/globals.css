@@ -3,34 +3,40 @@
 /*
  * RetailDesk design tokens.
  *
- * One brand green, a cool neutral ramp, and a small set of status colours. Surfaces are layered:
+ * One brand blue, a cool neutral ramp, and a small set of status colours. Surfaces are layered:
  * the page (canvas) is a light grey, cards and bars are white, fills (inputs, chips) are a step darker.
  * System fonts only (a web font added about 300 KB to every first load, and the rupee sign alone pulled
  * in a 164 KB file), so the character comes from scale, weight, spacing and tabular figures.
  */
 :root {
-  --canvas: #f5f7f6;
+  --canvas: #f5f7fb;
   --bg: #ffffff;
-  --surface: #edf1ef;
-  --surface-hover: #e3e9e6;
+  --surface: #edf1f8;
+  --surface-hover: #e2e8f3;
 
-  --ink: #0f1a14;
-  --ink-2: #2a3730;
-  --muted: #5a675f;
-  --subtle: #87938c;
+  --ink: #0f172a;
+  --ink-2: #26324a;
+  --muted: #566178;
+  --subtle: #8792a8;
 
-  --line: #e1e6e3;
-  --line-strong: #c8d0cb;
+  --line: #e2e8f0;
+  --line-strong: #c9d2e0;
 
-  --accent: #11694a;
-  --accent-strong: #0b523a;
-  --accent-soft: #e4f1ea;
+  --accent: #1d4ed8;
+  --accent-strong: #1e3a8a;
+  --accent-soft: #eaf0ff;
+  --navy: #0b1f4d;
+
+  /* Green is kept for good news only: savings, free cases, paid, delivered. Blue is for actions. */
+  --success: #15803d;
+  --success-strong: #116632;
+  --success-soft: #e6f4ea;
 
   --danger: #b3261e;
   --danger-soft: #fceceb;
 
-  --info: #24508f;
-  --info-soft: #e8f0fb;
+  --info: #0e7490;
+  --info-soft: #e3f4f8;
 
   /* Every phone already has a good sans-serif with Hindi support. Roboto and Noto cover Android,
      Segoe UI and Nirmala UI cover Windows, San Francisco covers iPhone. */
@@ -54,6 +60,10 @@
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
+  --color-navy: var(--navy);
+  --color-success: var(--success);
+  --color-success-strong: var(--success-strong);
+  --color-success-soft: var(--success-soft);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --color-info: var(--info);
@@ -86,10 +96,10 @@
   --radius-3xl: 1.125rem;
 
   /* Elevation: borders do most of the work, shadows only lift things that float. */
-  --shadow-xs: 0 1px 1px rgb(15 26 20 / 0.04);
-  --shadow-sm: 0 1px 2px rgb(15 26 20 / 0.06), 0 1px 1px rgb(15 26 20 / 0.04);
-  --shadow-md: 0 2px 6px rgb(15 26 20 / 0.07), 0 1px 2px rgb(15 26 20 / 0.05);
-  --shadow-lg: 0 14px 32px -10px rgb(15 26 20 / 0.28), 0 4px 10px rgb(15 26 20 / 0.06);
+  --shadow-xs: 0 1px 1px rgb(15 23 42 / 0.04);
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06), 0 1px 1px rgb(15 23 42 / 0.04);
+  --shadow-md: 0 2px 6px rgb(15 23 42 / 0.07), 0 1px 2px rgb(15 23 42 / 0.05);
+  --shadow-lg: 0 14px 32px -10px rgb(15 23 42 / 0.28), 0 4px 10px rgb(15 23 42 / 0.06);
 
   /* Motion */
   --animate-sheet-in: sheet-in 0.26s var(--ease-out);

@@ -136,7 +136,7 @@ export default async function LoadingListPage(props: PageProps<"/desk/loading">)
                         <span className="min-w-0">{it.name}</span>
                         <span className="shrink-0 font-medium">
                           {it.paid}
-                          {it.free > 0 && <span className="text-accent"> +{it.free}</span>}
+                          {it.free > 0 && <span className="text-success"> +{it.free}</span>}
                         </span>
                       </li>
                     ))}

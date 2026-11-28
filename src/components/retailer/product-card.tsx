@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, Plus, Tag } from "lucide-react";
+import { m } from "motion/react";
 import { useState } from "react";
 import { LOW_STOCK_CASES, type CatalogueItem } from "@/lib/catalogue-types";
 import { fmt, plural, type Dict } from "@/lib/i18n/dict";
@@ -44,7 +45,7 @@ export function ProductCard({ item, t, priority = false }: { item: CatalogueItem
           </span>
         ) : (
           offer && (
-            <span className="pointer-events-none absolute left-2 top-2 inline-flex max-w-[calc(100%-1rem)] items-center gap-1 rounded-md bg-accent px-2 py-1.5 text-[11px] font-bold leading-none text-white shadow-sm">
+            <span className="pointer-events-none absolute left-2 top-2 inline-flex max-w-[calc(100%-1rem)] items-center gap-1 rounded-md bg-success px-2 py-1.5 text-[11px] font-bold leading-none text-white shadow-sm">
               <Tag size={11} aria-hidden className="shrink-0" />
               <span className="truncate">{schemeShort(offer, lang)}</span>
               {item.schemes.length > 1 && <span className="shrink-0 opacity-80">+{item.schemes.length - 1}</span>}
@@ -60,14 +61,15 @@ export function ProductCard({ item, t, priority = false }: { item: CatalogueItem
         {/* Add, or the quantity once it is in the cart. 44 px tall so a thumb finds it. */}
         {!out &&
           (n === 0 ? (
-            <button
+            <m.button
               type="button"
+              whileTap={{ scale: 0.92 }}
               onClick={() => setQty(item.id, 1)}
-              className="absolute bottom-2 right-2 flex h-11 items-center gap-1 rounded-lg border border-accent bg-bg pl-3 pr-3.5 text-sm font-bold text-accent shadow-md transition-transform active:scale-95"
+              className="absolute bottom-2 right-2 flex h-11 items-center gap-1 rounded-lg border border-accent bg-bg pl-3 pr-3.5 text-sm font-bold text-accent shadow-md"
             >
               <Plus size={16} aria-hidden strokeWidth={2.6} />
               {t.add}
-            </button>
+            </m.button>
           ) : (
             <div className="absolute bottom-2 right-2 animate-pop">
               <QtyStepper value={n} max={max} onChange={(v) => setQty(item.id, v)} label={title} solid />
@@ -97,7 +99,7 @@ export function ProductCard({ item, t, priority = false }: { item: CatalogueItem
         {n > 0 && (
           <div className="mt-2 space-y-0.5 text-xs leading-4">
             {line && (line.freeCases > 0 || line.discountPaise > 0) && (
-              <p className="flex items-center gap-1 font-semibold text-accent">
+              <p className="flex items-center gap-1 font-semibold text-success">
                 <Check size={13} aria-hidden strokeWidth={2.6} />
                 {line.freeCases > 0 && `${fmt(t.freeCases, { n: line.freeCases })} ${line.freeCases === 1 ? t.caseOne : t.cases}`}
                 {line.discountPaise > 0 && `−${formatPaise(line.discountPaise)}`}

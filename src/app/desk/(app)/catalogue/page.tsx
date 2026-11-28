@@ -69,7 +69,7 @@ export default async function CataloguePage(props: PageProps<"/desk/catalogue">)
       </div>
 
       <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
-        {stat("On sale", counts.onSale, "text-accent")}
+        {stat("On sale", counts.onSale, "text-success")}
         {stat(`Low stock (${LOW_STOCK_CASES} cases or fewer)`, counts.low, "text-amber-700")}
         {stat("Out of stock", counts.out, "text-danger")}
         {stat("Off sale", counts.off, "text-muted")}

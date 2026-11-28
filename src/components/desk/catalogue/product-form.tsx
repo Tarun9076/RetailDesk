@@ -201,7 +201,7 @@ export function ProductForm({ mode, initial, brands }: { mode: "create" | "edit"
           {busy ? "Saving…" : mode === "create" ? "Add product" : "Save changes"}
         </button>
         {saved && (
-          <span role="status" className="text-sm font-medium text-accent">
+          <span role="status" className="text-sm font-medium text-success">
             Saved. New prices apply to the next order.
           </span>
         )}

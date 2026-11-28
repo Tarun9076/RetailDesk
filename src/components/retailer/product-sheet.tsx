@@ -68,11 +68,11 @@ export function ProductSheet({ item, t, onClose }: { item: CatalogueItem; t: Dic
       </div>
 
       {item.schemes.length > 0 && (
-        <div className="mt-4 rounded-xl bg-accent-soft p-3.5">
-          <p className="eyebrow text-accent-strong">{t.schemesTitle}</p>
+        <div className="mt-4 rounded-xl bg-success-soft p-3.5">
+          <p className="eyebrow text-success-strong">{t.schemesTitle}</p>
           <ul className="mt-2 space-y-1.5">
             {item.schemes.map((s) => (
-              <li key={schemeText(s, "en")} className="flex items-start gap-2 text-[15px] font-semibold text-accent-strong">
+              <li key={schemeText(s, "en")} className="flex items-start gap-2 text-[15px] font-semibold text-success-strong">
                 <Tag size={15} aria-hidden className="mt-1 shrink-0" />
                 {schemeText(s, lang)}
               </li>
@@ -103,13 +103,13 @@ export function ProductSheet({ item, t, onClose }: { item: CatalogueItem; t: Dic
           <p className="flex items-baseline justify-between gap-3 font-semibold tabular-nums">
             <span>
               {n} {n === 1 ? t.caseOne : t.cases}
-              {line.freeCases > 0 && <span className="text-accent"> · {fmt(t.freeCases, { n: line.freeCases })}</span>}
+              {line.freeCases > 0 && <span className="text-success"> · {fmt(t.freeCases, { n: line.freeCases })}</span>}
             </span>
             <span>
               {formatPaise(line.taxablePaise)} <span className="text-xs font-normal text-muted">{t.exclGst}</span>
             </span>
           </p>
-          {line.discountPaise > 0 && <p className="mt-1 font-medium text-accent tabular-nums">−{formatPaise(line.discountPaise)}</p>}
+          {line.discountPaise > 0 && <p className="mt-1 font-medium text-success tabular-nums">−{formatPaise(line.discountPaise)}</p>}
           {n >= max ? (
             <p className="mt-1 text-amber-800">{fmt(t.maxAvailable, { n: max })}</p>
           ) : (

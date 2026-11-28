@@ -114,11 +114,11 @@ export default async function DeskOrderPage(props: PageProps<"/desk/orders/[id]"
                       <p className="text-xs text-muted">{l.sku.code}</p>
                       <p className="mt-1.5 text-sm tabular-nums">
                         {l.qtyCases} {l.qtyCases === 1 ? "case" : "cases"}
-                        {l.freeCases > 0 && <span className="font-semibold text-accent"> + {l.freeCases} free</span>}
+                        {l.freeCases > 0 && <span className="font-semibold text-success"> + {l.freeCases} free</span>}
                         <span className="text-muted"> × {formatPaise(l.unitPricePaise * l.sku.piecesPerCase)}</span>
                       </p>
                       {l.discountPaise > 0 && (
-                        <p className="text-sm font-medium text-accent tabular-nums">
+                        <p className="text-sm font-medium text-success tabular-nums">
                           {l.schemeLabel ?? "Scheme"}: −{formatPaise(l.discountPaise)}
                         </p>
                       )}
@@ -154,7 +154,7 @@ export default async function DeskOrderPage(props: PageProps<"/desk/orders/[id]"
                 <dd className="tabular-nums">{formatPaise(order.subtotalPaise)}</dd>
               </div>
               {order.discountPaise > 0 && (
-                <div className="flex justify-between font-medium text-accent">
+                <div className="flex justify-between font-medium text-success">
                   <dt>Scheme discount</dt>
                   <dd className="tabular-nums">−{formatPaise(order.discountPaise)}</dd>
                 </div>

@@ -155,7 +155,7 @@ export function OrdersView() {
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="flex items-center gap-2 font-semibold">
-                      <CheckCircle2 size={16} aria-hidden className="text-accent" /> <span className="truncate">{o.shopName}</span>
+                      <CheckCircle2 size={16} aria-hidden className="text-success" /> <span className="truncate">{o.shopName}</span>
                     </p>
                     <p className="text-sm text-muted">
                       {r.number} · {r.orderStatus === "ON_HOLD" ? f.onHoldText : f.withOffice}

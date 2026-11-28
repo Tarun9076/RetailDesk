@@ -33,7 +33,7 @@ function TempPasswordCard({ temp, onClose }: { temp: TempShown; onClose: () => v
   const [copied, setCopied] = useState(false);
   return (
     <div role="status" className="rounded-2xl border-2 border-accent bg-accent-soft p-5">
-      <p className="flex items-center gap-2 font-semibold text-accent-strong">
+      <p className="flex items-center gap-2 font-semibold text-success-strong">
         <KeyRound size={18} aria-hidden /> {temp.why}
       </p>
       <p className="mt-2 text-sm">

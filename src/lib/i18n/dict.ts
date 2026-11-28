@@ -52,7 +52,7 @@ const en = {
   nav: { catalogue: "Catalogue", capture: "Order by message", captureShort: "Message", orders: "Orders", cart: "Cart" },
   install: {
     download: "Download app",
-    sheetTitle: "Get RetailDesk on your phone",
+    sheetTitle: "Get the RetailDesk app",
     sheetIntro: "It installs in a few seconds with no app store, and opens from your home screen like any other app.",
     stepsIos: [
       "Tap the Share button at the bottom of Safari.",
@@ -74,6 +74,12 @@ const en = {
       "Then use the browser menu to install the app.",
     ],
     close: "Close",
+    downloadNow: "Download now",
+    installing: "Installing…",
+    tabAndroid: "Android",
+    tabIos: "iPhone",
+    tabDesktop: "Computer",
+    noOneTap: "This browser cannot install with one tap right now. Follow the steps above, or open the site in Chrome or Edge.",
   },
   capture: {
     title: "Order by message",
@@ -262,7 +268,7 @@ const hi: Dict = {
   nav: { catalogue: "कैटलॉग", capture: "मैसेज से ऑर्डर", captureShort: "मैसेज", orders: "ऑर्डर", cart: "कार्ट" },
   install: {
     download: "ऐप डाउनलोड करें",
-    sheetTitle: "RetailDesk अपने फ़ोन में लें",
+    sheetTitle: "RetailDesk ऐप पाएँ",
     sheetIntro: "यह कुछ सेकंड में इंस्टॉल हो जाता है, ऐप स्टोर की ज़रूरत नहीं, और होम स्क्रीन से किसी भी दूसरे ऐप की तरह खुलता है।",
     stepsIos: [
       "Safari में नीचे Share बटन दबाएँ।",
@@ -284,6 +290,12 @@ const hi: Dict = {
       "फिर ब्राउज़र मेन्यू से ऐप इंस्टॉल करें।",
     ],
     close: "बंद करें",
+    downloadNow: "अभी डाउनलोड करें",
+    installing: "इंस्टॉल हो रहा है…",
+    tabAndroid: "Android",
+    tabIos: "iPhone",
+    tabDesktop: "कंप्यूटर",
+    noOneTap: "यह ब्राउज़र अभी एक टैप में इंस्टॉल नहीं कर सकता। ऊपर के स्टेप अपनाएँ, या साइट को Chrome या Edge में खोलें।",
   },
   capture: {
     title: "मैसेज से ऑर्डर",

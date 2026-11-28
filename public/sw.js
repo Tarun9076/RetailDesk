@@ -10,7 +10,7 @@
  * it keeps, and that page contains no shop, price or person: the salesman's
  * data lives in the app's own on-phone database, deleted at sign out.
  */
-const VERSION = "v3";
+const VERSION = "v4";
 const CACHE = `retaildesk-static-${VERSION}`;
 // A plain HTML file, not a Next.js page: it is shown under any address, and a
 // framework page would try to correct the address mismatch and reload in a loop.
@@ -21,7 +21,7 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll([OFFLINE_URL, "/pwa-icon/192"]))
+      .then((cache) => cache.addAll([OFFLINE_URL, "/pwa-icon/192?v=2"]))
       .then(() => self.skipWaiting()),
   );
 });

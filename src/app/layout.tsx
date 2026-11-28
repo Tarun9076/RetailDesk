@@ -13,8 +13,8 @@ export const metadata: Metadata = {
   title: "RetailDesk",
   description: "Order from your distributor in a minute: stock, your price and schemes in one place.",
   icons: {
-    icon: [{ url: "/pwa-icon/192", sizes: "192x192", type: "image/png" }],
-    apple: [{ url: "/pwa-icon/180", sizes: "180x180", type: "image/png" }],
+    icon: [{ url: "/pwa-icon/192?v=2", sizes: "192x192", type: "image/png" }],
+    apple: [{ url: "/pwa-icon/180?v=2", sizes: "180x180", type: "image/png" }],
   },
   appleWebApp: { capable: true, title: "RetailDesk", statusBarStyle: "default" },
 };

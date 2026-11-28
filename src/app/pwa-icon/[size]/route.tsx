@@ -6,6 +6,9 @@ const SIZES = new Set([180, 192, 512]);
  * App icons drawn in code, so there are no image files to keep in step with
  * the brand colour. "maskable" icons fill the whole square and keep the
  * mark in the middle, because Android crops them to a circle or squircle.
+ *
+ * The answer is cached for a year, so the address must change whenever the drawing does: callers
+ * add `?v=N` (see manifest.ts and layout.tsx), and the service worker cache is versioned in sw.js.
  */
 export async function GET(req: Request, ctx: RouteContext<"/pwa-icon/[size]">) {
   const { size: raw } = await ctx.params;

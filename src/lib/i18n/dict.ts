@@ -79,7 +79,7 @@ const en = {
     tabAndroid: "Android",
     tabIos: "iPhone",
     tabDesktop: "Computer",
-    noOneTap: "This browser cannot install with one tap right now. Follow the steps above, or open the site in Chrome or Edge.",
+    noOneTap: "One-tap install is not available right now. Follow the steps above. If RetailDesk is already installed here, open it from the install icon in the address bar, or remove the old one first to get the new icon.",
   },
   capture: {
     title: "Order by message",
@@ -295,7 +295,7 @@ const hi: Dict = {
     tabAndroid: "Android",
     tabIos: "iPhone",
     tabDesktop: "कंप्यूटर",
-    noOneTap: "यह ब्राउज़र अभी एक टैप में इंस्टॉल नहीं कर सकता। ऊपर के स्टेप अपनाएँ, या साइट को Chrome या Edge में खोलें।",
+    noOneTap: "एक टैप में इंस्टॉल अभी उपलब्ध नहीं है। ऊपर के स्टेप अपनाएँ। अगर RetailDesk यहाँ पहले से इंस्टॉल है, तो एड्रेस बार के इंस्टॉल आइकन से खोलें, या नया आइकन पाने के लिए पुराना हटा दें।",
   },
   capture: {
     title: "मैसेज से ऑर्डर",
